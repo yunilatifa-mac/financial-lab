@@ -10,6 +10,6 @@ export const liveTokens = {
   clearStudent: () => window.localStorage.removeItem(STUDENT_KEY),
 };
 
-export function contentText(content: Record<string, unknown>) {
+export function contentText(content: Record<string, import("./live-class.schemas").LiveValue>) {
   return Object.entries(content).map(([key, value]) => `${key}: ${String(value ?? "")}`).join(" • ");
 }
