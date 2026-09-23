@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as EvaluasiRouteImport } from './routes/evaluasi'
 import { Route as GuruRouteImport } from './routes/guru'
 import { Route as KalkulatorRouteImport } from './routes/kalkulator'
+import { Route as KelasRouteImport } from './routes/kelas'
 import { Route as MasukRouteImport } from './routes/masuk'
 import { Route as MateriRouteImport } from './routes/materi'
 import { Route as MisiRouteRouteImport } from './routes/misi/route'
@@ -32,6 +34,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EvaluasiRoute = EvaluasiRouteImport.update({
+  id: '/evaluasi',
+  path: '/evaluasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuruRoute = GuruRouteImport.update({
   id: '/guru',
   path: '/guru',
@@ -40,6 +47,11 @@ const GuruRoute = GuruRouteImport.update({
 const KalkulatorRoute = KalkulatorRouteImport.update({
   id: '/kalkulator',
   path: '/kalkulator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KelasRoute = KelasRouteImport.update({
+  id: '/kelas',
+  path: '/kelas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MasukRoute = MasukRouteImport.update({
@@ -87,8 +99,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/misi': typeof MisiRouteRouteWithChildren
   '/dashboard': typeof DashboardRoute
+  '/evaluasi': typeof EvaluasiRoute
   '/guru': typeof GuruRoute
   '/kalkulator': typeof KalkulatorRoute
+  '/kelas': typeof KelasRoute
   '/masuk': typeof MasukRoute
   '/materi': typeof MateriRoute
   '/news': typeof NewsRoute
@@ -100,8 +114,10 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/evaluasi': typeof EvaluasiRoute
   '/guru': typeof GuruRoute
   '/kalkulator': typeof KalkulatorRoute
+  '/kelas': typeof KelasRoute
   '/masuk': typeof MasukRoute
   '/materi': typeof MateriRoute
   '/news': typeof NewsRoute
@@ -115,8 +131,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/misi': typeof MisiRouteRouteWithChildren
   '/dashboard': typeof DashboardRoute
+  '/evaluasi': typeof EvaluasiRoute
   '/guru': typeof GuruRoute
   '/kalkulator': typeof KalkulatorRoute
+  '/kelas': typeof KelasRoute
   '/masuk': typeof MasukRoute
   '/materi': typeof MateriRoute
   '/news': typeof NewsRoute
@@ -131,8 +149,10 @@ export interface FileRouteTypes {
     | '/'
     | '/misi'
     | '/dashboard'
+    | '/evaluasi'
     | '/guru'
     | '/kalkulator'
+    | '/kelas'
     | '/masuk'
     | '/materi'
     | '/news'
@@ -144,8 +164,10 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/dashboard'
+    | '/evaluasi'
     | '/guru'
     | '/kalkulator'
+    | '/kelas'
     | '/masuk'
     | '/materi'
     | '/news'
@@ -158,8 +180,10 @@ export interface FileRouteTypes {
     | '/'
     | '/misi'
     | '/dashboard'
+    | '/evaluasi'
     | '/guru'
     | '/kalkulator'
+    | '/kelas'
     | '/masuk'
     | '/materi'
     | '/news'
@@ -173,8 +197,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MisiRouteRoute: typeof MisiRouteRouteWithChildren
   DashboardRoute: typeof DashboardRoute
+  EvaluasiRoute: typeof EvaluasiRoute
   GuruRoute: typeof GuruRoute
   KalkulatorRoute: typeof KalkulatorRoute
+  KelasRoute: typeof KelasRoute
   MasukRoute: typeof MasukRoute
   MateriRoute: typeof MateriRoute
   NewsRoute: typeof NewsRoute
@@ -198,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/evaluasi': {
+      id: '/evaluasi'
+      path: '/evaluasi'
+      fullPath: '/evaluasi'
+      preLoaderRoute: typeof EvaluasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guru': {
       id: '/guru'
       path: '/guru'
@@ -210,6 +243,13 @@ declare module '@tanstack/react-router' {
       path: '/kalkulator'
       fullPath: '/kalkulator'
       preLoaderRoute: typeof KalkulatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kelas': {
+      id: '/kelas'
+      path: '/kelas'
+      fullPath: '/kelas'
+      preLoaderRoute: typeof KelasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/masuk': {
@@ -289,8 +329,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MisiRouteRoute: MisiRouteRouteWithChildren,
   DashboardRoute: DashboardRoute,
+  EvaluasiRoute: EvaluasiRoute,
   GuruRoute: GuruRoute,
   KalkulatorRoute: KalkulatorRoute,
+  KelasRoute: KelasRoute,
   MasukRoute: MasukRoute,
   MateriRoute: MateriRoute,
   NewsRoute: NewsRoute,

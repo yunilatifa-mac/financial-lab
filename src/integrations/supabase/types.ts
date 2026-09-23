@@ -14,7 +14,218 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      live_assessments: {
+        Row: {
+          argumentation_score: number
+          created_at: string
+          decision_score: number
+          id: string
+          notes: string
+          numeracy_score: number
+          participant_id: string
+          phase: string
+          reflection_score: number
+          session_id: string
+          updated_at: string
+        }
+        Insert: {
+          argumentation_score: number
+          created_at?: string
+          decision_score: number
+          id?: string
+          notes?: string
+          numeracy_score: number
+          participant_id: string
+          phase: string
+          reflection_score: number
+          session_id: string
+          updated_at?: string
+        }
+        Update: {
+          argumentation_score?: number
+          created_at?: string
+          decision_score?: number
+          id?: string
+          notes?: string
+          numeracy_score?: number
+          participant_id?: string
+          phase?: string
+          reflection_score?: number
+          session_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_assessments_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "live_participants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "live_assessments_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "live_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      live_participants: {
+        Row: {
+          class_name: string
+          created_at: string
+          current_step: number
+          display_name: string
+          group_name: string | null
+          id: string
+          last_seen_at: string
+          session_id: string
+          status: string
+          student_token_hash: string
+          updated_at: string
+        }
+        Insert: {
+          class_name?: string
+          created_at?: string
+          current_step?: number
+          display_name: string
+          group_name?: string | null
+          id?: string
+          last_seen_at?: string
+          session_id: string
+          status?: string
+          student_token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          class_name?: string
+          created_at?: string
+          current_step?: number
+          display_name?: string
+          group_name?: string | null
+          id?: string
+          last_seen_at?: string
+          session_id?: string
+          status?: string
+          student_token_hash?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_participants_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "live_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      live_sessions: {
+        Row: {
+          code: string
+          created_at: string
+          current_step: number
+          duration_minutes: number
+          finished_at: string | null
+          id: string
+          mission_slug: string
+          sequence_locked: boolean
+          started_at: string | null
+          status: string
+          teacher_journal: string
+          teacher_token_hash: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          current_step?: number
+          duration_minutes?: number
+          finished_at?: string | null
+          id?: string
+          mission_slug: string
+          sequence_locked?: boolean
+          started_at?: string | null
+          status?: string
+          teacher_journal?: string
+          teacher_token_hash: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          current_step?: number
+          duration_minutes?: number
+          finished_at?: string | null
+          id?: string
+          mission_slug?: string
+          sequence_locked?: boolean
+          started_at?: string | null
+          status?: string
+          teacher_journal?: string
+          teacher_token_hash?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      live_submissions: {
+        Row: {
+          ai_feedback: Json | null
+          content: Json
+          created_at: string
+          id: string
+          kind: string
+          participant_id: string
+          session_id: string
+          step: number
+          submitted_at: string
+          updated_at: string
+        }
+        Insert: {
+          ai_feedback?: Json | null
+          content?: Json
+          created_at?: string
+          id?: string
+          kind: string
+          participant_id: string
+          session_id: string
+          step: number
+          submitted_at?: string
+          updated_at?: string
+        }
+        Update: {
+          ai_feedback?: Json | null
+          content?: Json
+          created_at?: string
+          id?: string
+          kind?: string
+          participant_id?: string
+          session_id?: string
+          step?: number
+          submitted_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "live_submissions_participant_id_fkey"
+            columns: ["participant_id"]
+            isOneToOne: false
+            referencedRelation: "live_participants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "live_submissions_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "live_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
