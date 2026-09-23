@@ -9,6 +9,7 @@ import { getStudentSnapshot, joinLiveSession, submitLiveWork } from "@/lib/live-
 import { STEPS, type StudentSnapshot, type SubmissionKind } from "@/lib/live-class.schemas";
 import { liveTokens } from "@/lib/live-client";
 import { useLms } from "@/lib/lms-store";
+import { setLms } from "@/lib/lms-store";
 
 export const Route = createFileRoute("/kelas")({
   head: () => ({ meta: [
@@ -27,13 +28,13 @@ function Kelas() {
   const join = useServerFn(joinLiveSession);
   const refresh = useServerFn(getStudentSnapshot);
   const submit = useServerFn(submitLiveWork);
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(lms.liveSession?.code ?? "");
   const [snapshot, setSnapshot] = useState<StudentSnapshot | null>(null);
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);
   const load = async (quiet = false) => { const token = liveTokens.getStudent(); if (!token) return; try { setSnapshot(await refresh({ data: { studentToken: token } }) as StudentSnapshot); } catch (error) { if (!quiet) toast.error(error instanceof Error ? error.message : "Kelas belum dapat dimuat."); } };
   useEffect(() => { void load(true); const id = window.setInterval(() => void load(true), 2500); return () => window.clearInterval(id); }, []);
-  if (!snapshot) return <Gate><section className="mx-auto max-w-lg"><div className="surface-card p-6 sm:p-8"><div className="text-center text-5xl">🏫</div><h1 className="mt-2 text-center text-2xl">Gabung Kelas Langsung</h1><p className="mt-2 text-center text-sm text-muted-foreground">Masukkan kode enam karakter dari guru.</p><label className="mt-6 grid gap-2 font-bold">Kode kelas<input aria-label="Kode kelas" value={code} onChange={(event) => setCode(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0,6))} maxLength={6} className="rounded-2xl border bg-background px-4 py-4 text-center font-display text-3xl font-black tracking-widest" /></label><Button disabled={busy || code.length !== 6} className="mt-4 w-full" size="lg" onClick={async () => { setBusy(true); try { const result = await join({ data: { code, displayName: lms.nama, className: lms.kelas } }); liveTokens.setStudent(result.studentToken); await load(); toast.success("Kamu sudah masuk kelas!"); } catch (error) { toast.error(error instanceof Error ? error.message : "Belum dapat bergabung."); } finally { setBusy(false); } }}>Gabung Sekarang</Button></div></section></Gate>;
+  if (!snapshot) return <Gate><section className="mx-auto max-w-lg"><div className="surface-card p-6 sm:p-8"><div className="text-center text-5xl">🏫</div><h1 className="mt-2 text-center text-2xl">Gabung Kelas Langsung</h1><p className="mt-2 text-center text-sm text-muted-foreground">Masukkan kode enam karakter dari guru.</p><label className="mt-6 grid gap-2 font-bold">Kode kelas<input aria-label="Kode kelas" value={code} onChange={(event) => setCode(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0,6))} maxLength={6} className="rounded-2xl border bg-background px-4 py-4 text-center font-display text-3xl font-black tracking-widest" /></label><Button disabled={busy || code.length !== 6} className="mt-4 w-full" size="lg" onClick={async () => { setBusy(true); try { const result = await join({ data: { code, displayName: lms.nama, className: lms.kelas } }); liveTokens.setStudent(result.studentToken); setLms({ liveSession: { studentToken: result.studentToken, participantId: result.participantId, code } }); await load(); toast.success("Kamu sudah masuk kelas!"); } catch (error) { toast.error(error instanceof Error ? error.message : "Belum dapat bergabung."); } finally { setBusy(false); } }}>Gabung Sekarang</Button></div></section></Gate>;
   const step = snapshot.session.currentStep;
   const kind: SubmissionKind = step === 4 ? "argument" : step === 7 ? "reflection" : step === 5 ? "group_discussion" : "activity";
   const statusLabel = snapshot.session.status === "active" ? "Kelas aktif" : snapshot.session.status === "paused" ? "Kelas dijeda" : snapshot.session.status === "finished" ? "Sesi selesai" : "Menunggu guru";
