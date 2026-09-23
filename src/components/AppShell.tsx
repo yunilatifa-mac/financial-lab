@@ -11,6 +11,7 @@ const NAV = [
   { to: "/rencana", label: "Rencanaku", emoji: "📝" },
   { to: "/portofolio", label: "Portofolioku", emoji: "📁" },
   { to: "/news", label: "News", emoji: "📰" },
+  { to: "/guru", label: "Mode Guru", emoji: "👩‍🏫" },
 ] as const;
 
 const BOTTOM = [
