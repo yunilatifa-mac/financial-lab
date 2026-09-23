@@ -13,7 +13,7 @@ import { contentText, liveTokens } from "@/lib/live-client";
 import { MISI } from "@/lib/misi-data";
 import { setLms } from "@/lib/lms-store";
 
-export const Route = createFileRoute("/guru")({
+export const Route = createFileRoute("/_authenticated/admin/kelas")({
   head: () => ({ meta: [
     { title: "Dampak Pembelajaran — Mode Guru" },
     { name: "description", content: "Kontrol kelas langsung, pantau jawaban, dan bandingkan perkembangan kompetensi siswa." },
