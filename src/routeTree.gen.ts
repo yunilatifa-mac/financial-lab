@@ -11,9 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as KalkulatorRouteImport } from './routes/kalkulator'
 import { Route as MasukRouteImport } from './routes/masuk'
 import { Route as MateriRouteImport } from './routes/materi'
 import { Route as MisiRouteImport } from './routes/misi'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as PortofolioRouteImport } from './routes/portofolio'
+import { Route as RencanaRouteImport } from './routes/rencana'
 import { Route as MisiIndexRouteImport } from './routes/misi.index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KalkulatorRoute = KalkulatorRouteImport.update({
+  id: '/kalkulator',
+  path: '/kalkulator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MasukRoute = MasukRouteImport.update({
@@ -41,6 +50,21 @@ const MisiRoute = MisiRouteImport.update({
   path: '/misi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortofolioRoute = PortofolioRouteImport.update({
+  id: '/portofolio',
+  path: '/portofolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RencanaRoute = RencanaRouteImport.update({
+  id: '/rencana',
+  path: '/rencana',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MisiIndexRoute = MisiIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -50,42 +74,87 @@ const MisiIndexRoute = MisiIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/kalkulator': typeof KalkulatorRoute
   '/masuk': typeof MasukRoute
   '/materi': typeof MateriRoute
   '/misi': typeof MisiRouteWithChildren
+  '/news': typeof NewsRoute
+  '/portofolio': typeof PortofolioRoute
+  '/rencana': typeof RencanaRoute
   '/misi/': typeof MisiIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/kalkulator': typeof KalkulatorRoute
   '/masuk': typeof MasukRoute
   '/materi': typeof MateriRoute
+  '/news': typeof NewsRoute
+  '/portofolio': typeof PortofolioRoute
+  '/rencana': typeof RencanaRoute
   '/misi': typeof MisiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/kalkulator': typeof KalkulatorRoute
   '/masuk': typeof MasukRoute
   '/materi': typeof MateriRoute
   '/misi': typeof MisiRouteWithChildren
+  '/news': typeof NewsRoute
+  '/portofolio': typeof PortofolioRoute
+  '/rencana': typeof RencanaRoute
   '/misi/': typeof MisiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/masuk' | '/materi' | '/misi' | '/misi/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/kalkulator'
+    | '/masuk'
+    | '/materi'
+    | '/misi'
+    | '/news'
+    | '/portofolio'
+    | '/rencana'
+    | '/misi/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/masuk' | '/materi' | '/misi'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/kalkulator'
+    | '/masuk'
+    | '/materi'
+    | '/news'
+    | '/portofolio'
+    | '/rencana'
+    | '/misi'
   id:
-    '__root__' | '/' | '/dashboard' | '/masuk' | '/materi' | '/misi' | '/misi/'
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/kalkulator'
+    | '/masuk'
+    | '/materi'
+    | '/misi'
+    | '/news'
+    | '/portofolio'
+    | '/rencana'
+    | '/misi/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRoute
+  KalkulatorRoute: typeof KalkulatorRoute
   MasukRoute: typeof MasukRoute
   MateriRoute: typeof MateriRoute
   MisiRoute: typeof MisiRouteWithChildren
+  NewsRoute: typeof NewsRoute
+  PortofolioRoute: typeof PortofolioRoute
+  RencanaRoute: typeof RencanaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -102,6 +171,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kalkulator': {
+      id: '/kalkulator'
+      path: '/kalkulator'
+      fullPath: '/kalkulator'
+      preLoaderRoute: typeof KalkulatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/masuk': {
@@ -123,6 +199,27 @@ declare module '@tanstack/react-router' {
       path: '/misi'
       fullPath: '/misi'
       preLoaderRoute: typeof MisiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portofolio': {
+      id: '/portofolio'
+      path: '/portofolio'
+      fullPath: '/portofolio'
+      preLoaderRoute: typeof PortofolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rencana': {
+      id: '/rencana'
+      path: '/rencana'
+      fullPath: '/rencana'
+      preLoaderRoute: typeof RencanaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/misi/': {
@@ -148,9 +245,13 @@ const MisiRouteWithChildren = MisiRoute._addFileChildren(MisiRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRoute,
+  KalkulatorRoute: KalkulatorRoute,
   MasukRoute: MasukRoute,
   MateriRoute: MateriRoute,
   MisiRoute: MisiRouteWithChildren,
+  NewsRoute: NewsRoute,
+  PortofolioRoute: PortofolioRoute,
+  RencanaRoute: RencanaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
