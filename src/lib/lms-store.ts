@@ -121,7 +121,9 @@ export function useLms() {
     setSnapshot(state);
     const listener = () => setSnapshot(state);
     listeners.add(listener);
-    return () => listeners.delete(listener);
+    return () => {
+      listeners.delete(listener);
+    };
   }, []);
 
   return snapshot;
@@ -140,7 +142,7 @@ export const LEVELS = [
 ];
 
 export function levelDari(xp: number) {
-  return [...LEVELS].reverse().find((l) => xp >= l.min) ?? LEVELS[0];
+  return [...LEVELS].reverse().find((l) => xp >= l.min) ?? { min: 0, nama: "Penabung Pemula", emoji: "🌱" };
 }
 
 export const SEMUA_BADGE = [

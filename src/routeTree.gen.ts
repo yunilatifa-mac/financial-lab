@@ -10,11 +10,36 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as GuruRouteImport } from './routes/guru'
+import { Route as KalkulatorRouteImport } from './routes/kalkulator'
 import { Route as MasukRouteImport } from './routes/masuk'
+import { Route as MateriRouteImport } from './routes/materi'
+import { Route as MisiRouteRouteImport } from './routes/misi/route'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as PortofolioRouteImport } from './routes/portofolio'
+import { Route as RencanaRouteImport } from './routes/rencana'
+import { Route as MisiIndexRouteImport } from './routes/misi/index'
+import { Route as MisiSlugRouteImport } from './routes/misi/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuruRoute = GuruRouteImport.update({
+  id: '/guru',
+  path: '/guru',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KalkulatorRoute = KalkulatorRouteImport.update({
+  id: '/kalkulator',
+  path: '/kalkulator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MasukRoute = MasukRouteImport.update({
@@ -22,31 +47,139 @@ const MasukRoute = MasukRouteImport.update({
   path: '/masuk',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MateriRoute = MateriRouteImport.update({
+  id: '/materi',
+  path: '/materi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MisiRouteRoute = MisiRouteRouteImport.update({
+  id: '/misi',
+  path: '/misi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortofolioRoute = PortofolioRouteImport.update({
+  id: '/portofolio',
+  path: '/portofolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RencanaRoute = RencanaRouteImport.update({
+  id: '/rencana',
+  path: '/rencana',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MisiIndexRoute = MisiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MisiRouteRoute,
+} as any)
+const MisiSlugRoute = MisiSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MisiRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/misi': typeof MisiRouteRouteWithChildren
+  '/dashboard': typeof DashboardRoute
+  '/guru': typeof GuruRoute
+  '/kalkulator': typeof KalkulatorRoute
   '/masuk': typeof MasukRoute
+  '/materi': typeof MateriRoute
+  '/news': typeof NewsRoute
+  '/portofolio': typeof PortofolioRoute
+  '/rencana': typeof RencanaRoute
+  '/misi/$slug': typeof MisiSlugRoute
+  '/misi/': typeof MisiIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/guru': typeof GuruRoute
+  '/kalkulator': typeof KalkulatorRoute
   '/masuk': typeof MasukRoute
+  '/materi': typeof MateriRoute
+  '/news': typeof NewsRoute
+  '/portofolio': typeof PortofolioRoute
+  '/rencana': typeof RencanaRoute
+  '/misi/$slug': typeof MisiSlugRoute
+  '/misi': typeof MisiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/misi': typeof MisiRouteRouteWithChildren
+  '/dashboard': typeof DashboardRoute
+  '/guru': typeof GuruRoute
+  '/kalkulator': typeof KalkulatorRoute
   '/masuk': typeof MasukRoute
+  '/materi': typeof MateriRoute
+  '/news': typeof NewsRoute
+  '/portofolio': typeof PortofolioRoute
+  '/rencana': typeof RencanaRoute
+  '/misi/$slug': typeof MisiSlugRoute
+  '/misi/': typeof MisiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/masuk'
+  fullPaths:
+    | '/'
+    | '/misi'
+    | '/dashboard'
+    | '/guru'
+    | '/kalkulator'
+    | '/masuk'
+    | '/materi'
+    | '/news'
+    | '/portofolio'
+    | '/rencana'
+    | '/misi/$slug'
+    | '/misi/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/masuk'
-  id: '__root__' | '/' | '/masuk'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/guru'
+    | '/kalkulator'
+    | '/masuk'
+    | '/materi'
+    | '/news'
+    | '/portofolio'
+    | '/rencana'
+    | '/misi/$slug'
+    | '/misi'
+  id:
+    | '__root__'
+    | '/'
+    | '/misi'
+    | '/dashboard'
+    | '/guru'
+    | '/kalkulator'
+    | '/masuk'
+    | '/materi'
+    | '/news'
+    | '/portofolio'
+    | '/rencana'
+    | '/misi/$slug'
+    | '/misi/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MisiRouteRoute: typeof MisiRouteRouteWithChildren
+  DashboardRoute: typeof DashboardRoute
+  GuruRoute: typeof GuruRoute
+  KalkulatorRoute: typeof KalkulatorRoute
   MasukRoute: typeof MasukRoute
+  MateriRoute: typeof MateriRoute
+  NewsRoute: typeof NewsRoute
+  PortofolioRoute: typeof PortofolioRoute
+  RencanaRoute: typeof RencanaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +191,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guru': {
+      id: '/guru'
+      path: '/guru'
+      fullPath: '/guru'
+      preLoaderRoute: typeof GuruRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kalkulator': {
+      id: '/kalkulator'
+      path: '/kalkulator'
+      fullPath: '/kalkulator'
+      preLoaderRoute: typeof KalkulatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/masuk': {
       id: '/masuk'
       path: '/masuk'
@@ -65,12 +219,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MasukRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/materi': {
+      id: '/materi'
+      path: '/materi'
+      fullPath: '/materi'
+      preLoaderRoute: typeof MateriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/misi': {
+      id: '/misi'
+      path: '/misi'
+      fullPath: '/misi'
+      preLoaderRoute: typeof MisiRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portofolio': {
+      id: '/portofolio'
+      path: '/portofolio'
+      fullPath: '/portofolio'
+      preLoaderRoute: typeof PortofolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rencana': {
+      id: '/rencana'
+      path: '/rencana'
+      fullPath: '/rencana'
+      preLoaderRoute: typeof RencanaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/misi/': {
+      id: '/misi/'
+      path: '/'
+      fullPath: '/misi/'
+      preLoaderRoute: typeof MisiIndexRouteImport
+      parentRoute: typeof MisiRouteRoute
+    }
+    '/misi/$slug': {
+      id: '/misi/$slug'
+      path: '/$slug'
+      fullPath: '/misi/$slug'
+      preLoaderRoute: typeof MisiSlugRouteImport
+      parentRoute: typeof MisiRouteRoute
+    }
   }
 }
 
+interface MisiRouteRouteChildren {
+  MisiSlugRoute: typeof MisiSlugRoute
+  MisiIndexRoute: typeof MisiIndexRoute
+}
+
+const MisiRouteRouteChildren: MisiRouteRouteChildren = {
+  MisiSlugRoute: MisiSlugRoute,
+  MisiIndexRoute: MisiIndexRoute,
+}
+
+const MisiRouteRouteWithChildren = MisiRouteRoute._addFileChildren(
+  MisiRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MisiRouteRoute: MisiRouteRouteWithChildren,
+  DashboardRoute: DashboardRoute,
+  GuruRoute: GuruRoute,
+  KalkulatorRoute: KalkulatorRoute,
   MasukRoute: MasukRoute,
+  MateriRoute: MateriRoute,
+  NewsRoute: NewsRoute,
+  PortofolioRoute: PortofolioRoute,
+  RencanaRoute: RencanaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
