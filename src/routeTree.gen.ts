@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as GuruRouteImport } from './routes/guru'
 import { Route as KalkulatorRouteImport } from './routes/kalkulator'
 import { Route as MasukRouteImport } from './routes/masuk'
 import { Route as MateriRouteImport } from './routes/materi'
@@ -19,6 +20,7 @@ import { Route as NewsRouteImport } from './routes/news'
 import { Route as PortofolioRouteImport } from './routes/portofolio'
 import { Route as RencanaRouteImport } from './routes/rencana'
 import { Route as MisiIndexRouteImport } from './routes/misi/index'
+import { Route as MisiSlugRouteImport } from './routes/misi/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuruRoute = GuruRouteImport.update({
+  id: '/guru',
+  path: '/guru',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KalkulatorRoute = KalkulatorRouteImport.update({
@@ -70,28 +77,37 @@ const MisiIndexRoute = MisiIndexRouteImport.update({
   path: '/',
   getParentRoute: () => MisiRouteRoute,
 } as any)
+const MisiSlugRoute = MisiSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => MisiRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/misi': typeof MisiRouteRouteWithChildren
   '/dashboard': typeof DashboardRoute
+  '/guru': typeof GuruRoute
   '/kalkulator': typeof KalkulatorRoute
   '/masuk': typeof MasukRoute
   '/materi': typeof MateriRoute
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
+  '/misi/$slug': typeof MisiSlugRoute
   '/misi/': typeof MisiIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/guru': typeof GuruRoute
   '/kalkulator': typeof KalkulatorRoute
   '/masuk': typeof MasukRoute
   '/materi': typeof MateriRoute
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
+  '/misi/$slug': typeof MisiSlugRoute
   '/misi': typeof MisiIndexRoute
 }
 export interface FileRoutesById {
@@ -99,12 +115,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/misi': typeof MisiRouteRouteWithChildren
   '/dashboard': typeof DashboardRoute
+  '/guru': typeof GuruRoute
   '/kalkulator': typeof KalkulatorRoute
   '/masuk': typeof MasukRoute
   '/materi': typeof MateriRoute
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
+  '/misi/$slug': typeof MisiSlugRoute
   '/misi/': typeof MisiIndexRoute
 }
 export interface FileRouteTypes {
@@ -113,35 +131,41 @@ export interface FileRouteTypes {
     | '/'
     | '/misi'
     | '/dashboard'
+    | '/guru'
     | '/kalkulator'
     | '/masuk'
     | '/materi'
     | '/news'
     | '/portofolio'
     | '/rencana'
+    | '/misi/$slug'
     | '/misi/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/dashboard'
+    | '/guru'
     | '/kalkulator'
     | '/masuk'
     | '/materi'
     | '/news'
     | '/portofolio'
     | '/rencana'
+    | '/misi/$slug'
     | '/misi'
   id:
     | '__root__'
     | '/'
     | '/misi'
     | '/dashboard'
+    | '/guru'
     | '/kalkulator'
     | '/masuk'
     | '/materi'
     | '/news'
     | '/portofolio'
     | '/rencana'
+    | '/misi/$slug'
     | '/misi/'
   fileRoutesById: FileRoutesById
 }
@@ -149,6 +173,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MisiRouteRoute: typeof MisiRouteRouteWithChildren
   DashboardRoute: typeof DashboardRoute
+  GuruRoute: typeof GuruRoute
   KalkulatorRoute: typeof KalkulatorRoute
   MasukRoute: typeof MasukRoute
   MateriRoute: typeof MateriRoute
@@ -171,6 +196,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guru': {
+      id: '/guru'
+      path: '/guru'
+      fullPath: '/guru'
+      preLoaderRoute: typeof GuruRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kalkulator': {
@@ -229,14 +261,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MisiIndexRouteImport
       parentRoute: typeof MisiRouteRoute
     }
+    '/misi/$slug': {
+      id: '/misi/$slug'
+      path: '/$slug'
+      fullPath: '/misi/$slug'
+      preLoaderRoute: typeof MisiSlugRouteImport
+      parentRoute: typeof MisiRouteRoute
+    }
   }
 }
 
 interface MisiRouteRouteChildren {
+  MisiSlugRoute: typeof MisiSlugRoute
   MisiIndexRoute: typeof MisiIndexRoute
 }
 
 const MisiRouteRouteChildren: MisiRouteRouteChildren = {
+  MisiSlugRoute: MisiSlugRoute,
   MisiIndexRoute: MisiIndexRoute,
 }
 
@@ -248,6 +289,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MisiRouteRoute: MisiRouteRouteWithChildren,
   DashboardRoute: DashboardRoute,
+  GuruRoute: GuruRoute,
   KalkulatorRoute: KalkulatorRoute,
   MasukRoute: MasukRoute,
   MateriRoute: MateriRoute,
