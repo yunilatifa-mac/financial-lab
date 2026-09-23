@@ -35,12 +35,12 @@ function Dashboard() {
         </article>
         <article className="surface-card p-6"><p className="text-sm font-extrabold text-primary">🎯 MIMPI SAYA</p>{lms.mimpi ? <><h2 className="mt-2 text-2xl">{lms.mimpi.emoji} {lms.mimpi.nama}</h2><p className="text-sm text-muted-foreground">{rupiah(lms.mimpi.tabungan)} dari {rupiah(lms.mimpi.harga)}</p><div className="mt-4 h-4 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-gradient-mint" style={{width:`${progress}%`}}/></div><div className="mt-2 flex justify-between text-sm font-bold"><span>{progress}% tercapai</span><span>Kurang {rupiah(Math.max(0,lms.mimpi.harga-lms.mimpi.tabungan))}</span></div></> : <><div className="mt-3 text-5xl">🚲</div><h2 className="mt-2 text-xl">Impianmu menunggu!</h2><p className="text-sm text-muted-foreground">Tetapkan target dan lihat langkah kecilmu menjadi besar.</p></>}<Link to="/rencana" className="mt-5 inline-block rounded-xl bg-sky-soft px-4 py-2 font-bold">Atur impian →</Link></article>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{([
         ["🎯","Misi selesai",`${lms.misiSelesai.length} dari 6`,`/misi`],
         ["📁","Kartu keputusan",`${lms.kartu.length} tersimpan`,`/portofolio`],
         ["🏅","Lencana",`${lms.badge.length} didapat`,`/portofolio`],
         ["🧮","Alat berpikir","Hitung pilihanmu","/kalkulator"],
-      ].map(x=><Link key={x[1]} to={x[3]} className="surface-card press p-5"><span className="text-3xl">{x[0]}</span><h3 className="mt-2">{x[1]}</h3><p className="text-sm text-muted-foreground">{x[2]}</p></Link>)}</div>
+      ] as const).map(x=><Link key={x[1]} to={x[3]} className="surface-card press p-5"><span className="text-3xl">{x[0]}</span><h3 className="mt-2">{x[1]}</h3><p className="text-sm text-muted-foreground">{x[2]}</p></Link>)}</div>
     </section>
   </Gate>;
 }
