@@ -10,7 +10,9 @@ import {
   updateSessionSchema,
   type StudentSnapshot,
   type TeacherSnapshot,
+  type LiveValue,
 } from "./live-class.schemas";
+import type { Database } from "@/integrations/supabase/types";
 
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function randomCode(length: number) {
@@ -41,8 +43,10 @@ async function studentParticipant(studentToken: string) {
   if (error || !data) throw new Error("Akses siswa tidak ditemukan. Silakan bergabung kembali.");
   return data;
 }
-function sessionDto(row: Record<string, unknown>) {
-  return { id: String(row.id), code: String(row.code), title: String(row.title), missionSlug: String(row.mission_slug), currentStep: Number(row.current_step), sequenceLocked: Boolean(row.sequence_locked), durationMinutes: Number(row.duration_minutes), status: String(row.status), teacherJournal: String(row.teacher_journal ?? ""), startedAt: row.started_at ? String(row.started_at) : null, createdAt: String(row.created_at) };
+type SessionRow = Database["public"]["Tables"]["live_sessions"]["Row"];
+type SessionUpdate = Database["public"]["Tables"]["live_sessions"]["Update"];
+function sessionDto(row: SessionRow) {
+  return { id: row.id, code: row.code, title: row.title, missionSlug: row.mission_slug, currentStep: row.current_step, sequenceLocked: row.sequence_locked, durationMinutes: row.duration_minutes, status: row.status, teacherJournal: row.teacher_journal, startedAt: row.started_at, createdAt: row.created_at };
 }
 
 export const createLiveSession = createServerFn({ method: "POST" }).inputValidator((input: unknown) => createSessionSchema.parse(input)).handler(async ({ data }) => {
@@ -80,7 +84,7 @@ export const getTeacherSnapshot = createServerFn({ method: "POST" }).inputValida
   return {
     session: sessionDto(session),
     participants: (participants ?? []).map((p) => ({ id: p.id, displayName: p.display_name, className: p.class_name, groupName: p.group_name, status: p.status, currentStep: p.current_step, lastSeenAt: p.last_seen_at })),
-    submissions: (submissions ?? []).map((s) => ({ id: s.id, participantId: s.participant_id, step: s.step, kind: s.kind, content: s.content as Record<string, unknown>, aiFeedback: s.ai_feedback as Record<string, unknown> | null, submittedAt: s.submitted_at })),
+    submissions: (submissions ?? []).map((s) => ({ id: s.id, participantId: s.participant_id, step: s.step, kind: s.kind, content: s.content as { [key: string]: LiveValue }, aiFeedback: s.ai_feedback as { [key: string]: LiveValue } | null, submittedAt: s.submitted_at })),
     assessments: (assessments ?? []).map((a) => ({ participantId: a.participant_id, phase: a.phase, numeracyScore: a.numeracy_score, argumentationScore: a.argumentation_score, decisionScore: a.decision_score, reflectionScore: a.reflection_score, notes: a.notes })),
   };
 });
@@ -95,14 +99,14 @@ export const getStudentSnapshot = createServerFn({ method: "POST" }).inputValida
   return {
     session: sessionDto(session),
     participant: { id: participant.id, displayName: participant.display_name, className: participant.class_name, groupName: participant.group_name, status: participant.status, currentStep: session.current_step, lastSeenAt: participant.last_seen_at },
-    submissions: (submissions ?? []).map((s) => ({ id: s.id, participantId: s.participant_id, step: s.step, kind: s.kind, content: s.content as Record<string, unknown>, aiFeedback: s.ai_feedback as Record<string, unknown> | null, submittedAt: s.submitted_at })),
+    submissions: (submissions ?? []).map((s) => ({ id: s.id, participantId: s.participant_id, step: s.step, kind: s.kind, content: s.content as { [key: string]: LiveValue }, aiFeedback: s.ai_feedback as { [key: string]: LiveValue } | null, submittedAt: s.submitted_at })),
   };
 });
 
 export const updateLiveSession = createServerFn({ method: "POST" }).inputValidator((input: unknown) => updateSessionSchema.parse(input)).handler(async ({ data }) => {
   const client = await admin();
   const session = await teacherSession(data.teacherToken);
-  const patch: Record<string, unknown> = {};
+  const patch: SessionUpdate = {};
   if (data.currentStep !== undefined) patch.current_step = data.currentStep;
   if (data.sequenceLocked !== undefined) patch.sequence_locked = data.sequenceLocked;
   if (data.teacherJournal !== undefined) patch.teacher_journal = data.teacherJournal;

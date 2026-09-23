@@ -50,6 +50,7 @@ export type LmsState = {
   rencana: RencanaKeuangan[];
   badge: string[];
   tantangan: number[];
+  liveSession: { teacherToken?: string; studentToken?: string; participantId?: string; code?: string } | null;
 };
 
 const KEY = "cerdas-finansial-v1";
@@ -68,6 +69,7 @@ const initial: LmsState = {
   rencana: [],
   badge: [],
   tantangan: [],
+  liveSession: null,
 };
 
 let state: LmsState = initial;

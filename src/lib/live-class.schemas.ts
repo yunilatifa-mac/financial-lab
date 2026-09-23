@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export type LiveValue = string | number | boolean | null | LiveValue[] | { [key: string]: LiveValue };
+
 export const STEPS = ["Pemantik", "Temukan Isu", "Cari Bukti", "Hitung", "Argumentasi", "Keputusan", "Aksi", "Refleksi"] as const;
 export type SubmissionKind = "activity" | "argument" | "reflection" | "group_discussion";
 export type AssessmentPhase = "diagnostic" | "posttest";
@@ -57,7 +59,7 @@ export const feedbackSchema = z.object({
 export type TeacherSnapshot = {
   session: { id: string; code: string; title: string; missionSlug: string; currentStep: number; sequenceLocked: boolean; durationMinutes: number; status: string; teacherJournal: string; startedAt: string | null; createdAt: string };
   participants: Array<{ id: string; displayName: string; className: string; groupName: string | null; status: string; currentStep: number; lastSeenAt: string }>;
-  submissions: Array<{ id: string; participantId: string; step: number; kind: string; content: Record<string, unknown>; aiFeedback: Record<string, unknown> | null; submittedAt: string }>;
+  submissions: Array<{ id: string; participantId: string; step: number; kind: string; content: { [key: string]: LiveValue }; aiFeedback: { [key: string]: LiveValue } | null; submittedAt: string }>;
   assessments: Array<{ participantId: string; phase: string; numeracyScore: number; argumentationScore: number; decisionScore: number; reflectionScore: number; notes: string }>;
 };
 

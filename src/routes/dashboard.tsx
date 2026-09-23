@@ -10,6 +10,8 @@ export const Route = createFileRoute("/dashboard")({
     { name: "description", content: "Beranda belajar, saldo, mimpi, dan kemajuan siswa." },
     { property: "og:title", content: "Beranda Siswa — Cerdas Finansial" },
     { property: "og:description", content: "Lihat saldo, misi, target impian, dan kemajuan belajar." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ]}),
   component: Dashboard,
 });
@@ -26,6 +28,7 @@ function Dashboard() {
         <div className="min-w-0"><p className="font-bold text-primary">👋 Halo, Sahabat Cerdas!</p><h1 className="truncate text-3xl">{lms.nama}</h1><p className="text-sm text-muted-foreground">Kelas {lms.kelas} • {level.emoji} {level.nama}</p></div>
         <Link to="/misi" className="press shrink-0 rounded-2xl bg-gradient-sunny px-4 py-3 font-display font-extrabold">🎯 Mulai Misi</Link>
       </div>
+      <Link to="/kelas" className="surface-card press grid gap-3 bg-gradient-sky p-5 text-primary-foreground sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"><span className="text-4xl">🏫</span><span><b className="block font-display text-xl">Kelas Langsung</b><span className="text-sm">Masukkan kode guru, ikuti tahap bersama, dan kirim jawabanmu.</span></span><span className="font-black">Gabung →</span></Link>
       <div className="grid gap-5 lg:grid-cols-2">
         <article className="surface-card overflow-hidden p-6">
           <p className="text-sm font-extrabold text-primary">💰 SALDO CELENGAN</p><p className="mt-2 font-display text-4xl font-black">{rupiah(lms.saldo)}</p>
