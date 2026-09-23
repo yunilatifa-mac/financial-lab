@@ -22,6 +22,7 @@ import { Route as NewsRouteImport } from './routes/news'
 import { Route as PortofolioRouteImport } from './routes/portofolio'
 import { Route as RencanaRouteImport } from './routes/rencana'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as MisiIndexRouteImport } from './routes/misi/index'
 import { Route as MisiSlugRouteImport } from './routes/misi/$slug'
 import { Route as AuthenticatedAdminKelasRouteImport } from './routes/_authenticated/admin/kelas'
@@ -90,6 +91,11 @@ const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MisiIndexRoute = MisiIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/admin/login': typeof AdminLoginRoute
   '/misi/$slug': typeof MisiSlugRoute
   '/misi/': typeof MisiIndexRoute
   '/admin/kelas': typeof AuthenticatedAdminKelasRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/admin/login': typeof AdminLoginRoute
   '/misi/$slug': typeof MisiSlugRoute
   '/misi': typeof MisiIndexRoute
   '/admin/kelas': typeof AuthenticatedAdminKelasRoute
@@ -154,6 +162,7 @@ export interface FileRoutesById {
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/admin/login': typeof AdminLoginRoute
   '/misi/$slug': typeof MisiSlugRoute
   '/misi/': typeof MisiIndexRoute
   '/_authenticated/admin/kelas': typeof AuthenticatedAdminKelasRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/portofolio'
     | '/rencana'
     | '/admin'
+    | '/admin/login'
     | '/misi/$slug'
     | '/misi/'
     | '/admin/kelas'
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/portofolio'
     | '/rencana'
     | '/admin'
+    | '/admin/login'
     | '/misi/$slug'
     | '/misi'
     | '/admin/kelas'
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/portofolio'
     | '/rencana'
     | '/_authenticated/admin'
+    | '/admin/login'
     | '/misi/$slug'
     | '/misi/'
     | '/_authenticated/admin/kelas'
@@ -225,6 +237,7 @@ export interface RootRouteChildren {
   NewsRoute: typeof NewsRoute
   PortofolioRoute: typeof PortofolioRoute
   RencanaRoute: typeof RencanaRoute
+  AdminLoginRoute: typeof AdminLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -320,6 +333,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/misi/': {
       id: '/misi/'
       path: '/'
@@ -396,6 +416,7 @@ const rootRouteChildren: RootRouteChildren = {
   NewsRoute: NewsRoute,
   PortofolioRoute: PortofolioRoute,
   RencanaRoute: RencanaRoute,
+  AdminLoginRoute: AdminLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
