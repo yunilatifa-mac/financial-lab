@@ -6,3 +6,4 @@
 - [x] Tambahkan rekap hasil kuis pada dashboard guru
 - [x] Perbarui navigasi dan metadata halaman
 - [x] Verifikasi perhitungan, penguncian level, tampilan HP/laptop, dan alur siswa/guru
+- [ ] Buka Materi dan Misi Finansial untuk umum serta tambahkan Misi ke menu Home

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, GraduationCap, Home, UserPlus } from "lucide-react";
+import { BookOpen, GraduationCap, Home, Target, UserPlus } from "lucide-react";
 import hero from "@/assets/hero-finansial.jpg";
 import maskot from "@/assets/maskot-koin.png";
 import { Footer } from "@/components/AppShell";
@@ -38,6 +38,7 @@ const IKON = ["🐷", "🪙", "👛", "🧮", "🎯", "📈", "⭐", "🏅"];
 const MENU_UTAMA = [
   { to: "/", label: "Beranda", icon: Home },
   { to: "/materi", label: "Materi", icon: BookOpen },
+  { to: "/misi", label: "Misi Finansial", icon: Target },
   { to: "/masuk", label: "Registrasi", icon: UserPlus },
   { to: "/admin/login", label: "Area Guru", icon: GraduationCap },
 ] as const;
@@ -74,7 +75,7 @@ function Landing() {
           </span>
         </div>
 
-        <nav className="grid grid-cols-4 border-t border-border/60 md:hidden" aria-label="Menu utama ponsel">
+        <nav className="grid grid-cols-5 border-t border-border/60 md:hidden" aria-label="Menu utama ponsel">
           {MENU_UTAMA.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
