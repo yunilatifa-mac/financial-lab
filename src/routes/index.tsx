@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BookOpen, GraduationCap, Home, UserPlus } from "lucide-react";
 import hero from "@/assets/hero-finansial.jpg";
 import maskot from "@/assets/maskot-koin.png";
 import { Footer } from "@/components/AppShell";
@@ -18,6 +19,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Belajar mengatur uang saku, menabung untuk impian, dan mengambil keputusan finansial.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Landing,
@@ -32,11 +35,62 @@ const TOMBOL = [
 
 const IKON = ["🐷", "🪙", "👛", "🧮", "🎯", "📈", "⭐", "🏅"];
 
+const MENU_UTAMA = [
+  { to: "/", label: "Beranda", icon: Home },
+  { to: "/materi", label: "Materi", icon: BookOpen },
+  { to: "/masuk", label: "Registrasi", icon: UserPlus },
+  { to: "/admin/login", label: "Area Guru", icon: GraduationCap },
+] as const;
+
 function Landing() {
   return (
     <div className="min-h-screen bg-gradient-hero">
+      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-xl">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label="FINANCIAL LAB, kembali ke beranda">
+            <img src={maskot} alt="" width={38} height={38} className="h-9 w-9 shrink-0" />
+            <span className="min-w-0">
+              <span className="block truncate font-display text-sm font-extrabold sm:text-base">FINANCIAL LAB</span>
+              <span className="hidden text-[11px] font-bold text-muted-foreground sm:block">Petualangan pintar kelola uang</span>
+            </span>
+          </Link>
+
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Menu utama">
+            {MENU_UTAMA.map(({ to, label, icon: Icon }) => (
+              <Link
+                key={to}
+                to={to}
+                className="press inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-muted-foreground hover:bg-sky-soft hover:text-foreground"
+                activeProps={{ className: "bg-sky-soft text-foreground" }}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {label}
+              </Link>
+            ))}
+          </nav>
+
+          <span className="rounded-full bg-sunny-soft px-3 py-1.5 text-xs font-extrabold text-accent-foreground md:hidden">
+            Kelas VI
+          </span>
+        </div>
+
+        <nav className="grid grid-cols-4 border-t border-border/60 md:hidden" aria-label="Menu utama ponsel">
+          {MENU_UTAMA.map(({ to, label, icon: Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              className="flex min-w-0 flex-col items-center gap-1 px-1 py-2 text-[11px] font-bold text-muted-foreground transition-colors hover:bg-sky-soft"
+              activeProps={{ className: "bg-sky-soft text-primary" }}
+            >
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{label}</span>
+            </Link>
+          ))}
+        </nav>
+      </header>
+
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 lg:grid-cols-2 lg:py-16">
-        <div className="min-w-0">
+        <div className="min-w-0 animate-gentle-rise">
           <span className="inline-block rounded-full bg-card px-4 py-1.5 text-xs font-extrabold shadow-soft">
             🌟 Financial Decision Learning Lab • Siswa SD Kelas VI
           </span>
@@ -63,13 +117,13 @@ function Landing() {
           </div>
           <div className="mt-6 flex flex-wrap gap-2 text-2xl">
             {IKON.map((i) => (
-              <span key={i} className="grid h-11 w-11 place-items-center rounded-2xl bg-card shadow-soft">
+              <span key={i} className="coin-bob grid h-11 w-11 place-items-center rounded-2xl bg-card shadow-soft">
                 {i}
               </span>
             ))}
           </div>
         </div>
-        <div className="relative">
+        <div className="relative animate-gentle-rise [animation-delay:120ms]">
           <img
             src={hero}
             alt="Dua siswa SD dengan celengan dan kalkulator"
@@ -107,7 +161,7 @@ function Landing() {
 
       <section className="mx-auto max-w-5xl px-4 pb-12">
         <div className="surface-card grid items-center gap-5 p-6 sm:grid-cols-[auto_minmax(0,1fr)]">
-          <img src={maskot} alt="Maskot koin" width={120} height={120} className="mx-auto h-28 w-28" loading="lazy" />
+          <img src={maskot} alt="Maskot koin" width={120} height={120} className="mascot-float mx-auto h-28 w-28" loading="lazy" />
           <div className="min-w-0">
             <h2 className="text-xl">Pesan untuk Sahabat Cerdas</h2>
             <p className="mt-2 text-muted-foreground">
