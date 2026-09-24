@@ -7,24 +7,25 @@ import { Button } from "@/components/ui/button";
 import { BookOpen, GraduationCap, House, Music2, Newspaper, ShieldCheck, Sparkles } from "lucide-react";
 
 const NAV = [
-  { to: "/dashboard", label: "Beranda", emoji: "🏠" },
+  { to: "/", label: "Home", emoji: "🏠" },
+  { to: "/news", label: "NEWS", emoji: "📰" },
   { to: "/materi", label: "Materi", emoji: "📚" },
   { to: "/misi", label: "Misi Finansial", emoji: "🎯" },
+  { to: "/dashboard", label: "Lab Saya", emoji: "🧪" },
   { to: "/kalkulator", label: "Kalkulator", emoji: "🧮" },
   { to: "/rencana", label: "Rencanaku", emoji: "📝" },
   { to: "/portofolio", label: "Portofolioku", emoji: "📁" },
-  { to: "/news", label: "News", emoji: "📰" },
   { to: "/kelas", label: "Kelas Langsung", emoji: "🏫" },
   { to: "/evaluasi", label: "Kuis Berjenjang", emoji: "🏆" },
   { to: "/admin/login", label: "Mode Guru", emoji: "👩‍🏫" },
 ] as const;
 
 const BOTTOM = [
-  { to: "/dashboard", label: "Home", emoji: "🏠" },
+  { to: "/", label: "Home", emoji: "🏠" },
+  { to: "/news", label: "NEWS", emoji: "📰" },
+  { to: "/materi", label: "Materi", emoji: "📚" },
   { to: "/misi", label: "Misi", emoji: "🎯" },
-  { to: "/kalkulator", label: "Hitung", emoji: "🧮" },
-  { to: "/rencana", label: "Rencana", emoji: "📝" },
-  { to: "/portofolio", label: "Profil", emoji: "👤" },
+  { to: "/dashboard", label: "Lab Saya", emoji: "🧪" },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -57,13 +58,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             {lms.masuk && <Button size="sm" variant="outline" onClick={async () => { await supabase.auth.signOut(); keluar(); await navigate({ to: "/masuk", replace: true }); }}>Keluar</Button>}
           </div>
         </div>
-        <nav className="mx-auto hidden max-w-6xl gap-1 overflow-x-auto px-4 pb-2 md:flex">
+        <nav className="mx-auto hidden max-w-6xl gap-2 overflow-x-auto px-4 pb-3 pt-1 md:flex" aria-label="Menu fitur">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-full px-3 py-1.5 text-sm font-bold text-muted-foreground transition-colors hover:bg-sky-soft hover:text-foreground"
-              activeProps={{ className: "bg-sky-soft text-foreground" }}
+              activeOptions={{ exact: n.to === "/" }}
+              className="menu-raised shrink-0 px-3 py-1.5 text-sm font-bold text-muted-foreground"
+              activeProps={{ className: "menu-raised-active text-primary" }}
             >
               {n.emoji} {n.label}
             </Link>
@@ -73,17 +75,18 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-border bg-background/95 backdrop-blur md:hidden">
-        <div className="grid grid-cols-5">
+      <nav className="fixed bottom-0 left-0 right-0 z-30 bg-background/95 px-2 pb-2 pt-2 shadow-pop backdrop-blur md:hidden" aria-label="Menu fitur ponsel">
+        <div className="grid grid-cols-5 gap-1.5">
           {BOTTOM.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold text-muted-foreground"
-              activeProps={{ className: "text-primary" }}
+              activeOptions={{ exact: n.to === "/" }}
+              className="menu-raised flex min-w-0 flex-col items-center gap-0.5 px-1 py-1.5 text-[10px] font-bold text-muted-foreground"
+              activeProps={{ className: "menu-raised-active text-primary" }}
             >
-              <span className="text-lg">{n.emoji}</span>
-              {n.label}
+              <span className="text-base">{n.emoji}</span>
+              <span className="max-w-full truncate">{n.label}</span>
             </Link>
           ))}
         </div>
@@ -144,9 +147,9 @@ export function Footer() {
         <nav className="text-center md:text-left" aria-label="Tautan bagian bawah">
           <p className="font-display text-sm font-extrabold">Jelajahi</p>
           <div className="mt-3 flex flex-wrap justify-center gap-2 md:flex-col md:items-start">
-            <Link to="/" className="footer-link"><House className="h-4 w-4" /> Beranda</Link>
-            <Link to="/materi" className="footer-link"><BookOpen className="h-4 w-4" /> Materi</Link>
-            <Link to="/news" className="footer-link"><Newspaper className="h-4 w-4" /> NEWS</Link>
+             <Link to="/" className="footer-link"><House className="h-4 w-4" /> Home</Link>
+             <Link to="/news" className="footer-link"><Newspaper className="h-4 w-4" /> NEWS</Link>
+             <Link to="/materi" className="footer-link"><BookOpen className="h-4 w-4" /> Materi</Link>
             <Link to="/admin/login" className="footer-link"><GraduationCap className="h-4 w-4" /> Area Guru</Link>
           </div>
         </nav>
