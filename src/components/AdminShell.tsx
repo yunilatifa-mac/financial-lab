@@ -1,15 +1,16 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ArrowLeft, BookOpenCheck, Home, LogOut, Menu, Search, Settings, ShieldCheck, UserRoundSearch, WalletCards } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, ClipboardCheck, Home, LogOut, Menu, Search, Settings, ShieldCheck, UserRoundSearch, WalletCards } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import maskot from "@/assets/maskot-koin.png";
 
-export type AdminView = "home" | "students" | "withdrawals" | "activity" | "settings";
+export type AdminView = "home" | "students" | "quiz" | "withdrawals" | "activity" | "settings";
 const ITEMS = [
   { id: "home", label: "Beranda", icon: Home },
   { id: "students", label: "Data Siswa", icon: UserRoundSearch },
+  { id: "quiz", label: "Hasil Kuis", icon: ClipboardCheck },
   { id: "withdrawals", label: "Persetujuan Tarik Dana", icon: WalletCards },
   { id: "activity", label: "Log Aktivitas", icon: BookOpenCheck },
   { id: "settings", label: "Pengaturan", icon: Settings },
