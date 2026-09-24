@@ -195,7 +195,7 @@ function NewsPage() {
         </section>
 
         <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-extrabold text-muted-foreground">PILIH KATEGORI</p>
             <div className="mt-2 flex gap-2 overflow-x-auto pb-2" aria-label="Filter kategori berita">
               {CATEGORIES.map((item) => <Button key={item.label} variant={category === item.label ? "default" : "outline"} size="sm" className="shrink-0" onClick={() => setCategory(item.label)}>{item.icon} {item.label}</Button>)}
