@@ -10,3 +10,4 @@
 - [x] Bangun NEWS publik dengan sumber aman, aktivitas interaktif, materi terkait, video, dan progres siswa
 - [x] Susun NEWS sebelum Materi dan Misi serta buat navigasi timbul dengan akses Home di setiap fitur
 - [x] Perkuat warna dan efek timbul dashboard siswa agar kontras serta selaras dengan menu
+- [x] Pertegas warna latar status aktif pada pill menu

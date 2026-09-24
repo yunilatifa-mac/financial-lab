@@ -198,8 +198,9 @@
 }
 
 @utility menu-raised-active {
-  border-color: var(--color-sky);
-  background-color: var(--color-sky-soft);
+  border-color: var(--color-panel-border);
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-panel-sm);
 }
 
 @utility dashboard-panel {

@@ -65,7 +65,7 @@ function Landing() {
                 to={to}
                 activeOptions={{ exact: to === "/" }}
                 className="menu-raised inline-flex items-center gap-2 px-3 py-2 text-sm font-bold text-muted-foreground"
-                activeProps={{ className: "menu-raised-active text-primary" }}
+                activeProps={{ className: "menu-raised-active text-primary-foreground" }}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 {label}
@@ -85,7 +85,7 @@ function Landing() {
               to={to}
               activeOptions={{ exact: to === "/" }}
               className="menu-raised flex min-w-0 flex-col items-center gap-1 px-1 py-1.5 text-[10px] font-bold text-muted-foreground"
-              activeProps={{ className: "menu-raised-active text-primary" }}
+              activeProps={{ className: "menu-raised-active text-primary-foreground" }}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{label}</span>
