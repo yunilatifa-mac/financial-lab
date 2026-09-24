@@ -7,3 +7,4 @@
 - [x] Perbarui navigasi dan metadata halaman
 - [x] Verifikasi perhitungan, penguncian level, tampilan HP/laptop, dan alur siswa/guru
 - [x] Buka Materi dan Misi Finansial untuk umum serta tambahkan Misi ke menu Home
+- [x] Bangun NEWS publik dengan sumber aman, aktivitas interaktif, materi terkait, video, dan progres siswa
