@@ -105,9 +105,9 @@ function Landing() {
           <p className="mt-2 font-display text-xl text-primary sm:text-2xl">Your Money. Your Choice. Your Future. 🚀💰</p>
           <p className="mt-3 text-lg font-bold">“Kenali uangmu. Atur dengan cerdas. Kejar mimpimu!”</p>
           <p className="mt-2 max-w-xl text-muted-foreground">
-            Yuk, belajar mengatur uang saku, membedakan kebutuhan dan keinginan, menghitung dengan cerdas,
-            menabung untuk impian, berbelanja dengan bijak, menjaga keamanan uang, dan berani mengambil
-            keputusan.
+            FINANCIAL LAB mengajak siswa belajar literasi dan numerasi finansial melalui situasi nyata:
+            mengolah informasi, menghitung, mempertimbangkan pilihan, dan mengambil keputusan dalam mengelola
+            uang secara bijak.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             {TOMBOL.map((t) => (
