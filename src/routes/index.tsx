@@ -97,7 +97,7 @@ function Landing() {
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 lg:grid-cols-2 lg:py-16">
         <div className="min-w-0 animate-gentle-rise">
           <span className="inline-block rounded-full bg-card px-4 py-1.5 text-xs font-extrabold shadow-soft">
-            🌟 Financial Decision Learning Lab • Siswa SD Kelas VI
+            🌟 Financial Decision Learning Lab • Siswa SD Kelas VI • SD Negeri 1 Ambalresmi
           </span>
           <h1 className="mt-4 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
             CERDAS FINANSIAL SEJAK DINI
