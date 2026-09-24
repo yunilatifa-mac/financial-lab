@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { questionsFor, type QuizKind, type QuizSkill } from "@/lib/quiz-data";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 
 const levelSchema = z.object({ level: z.number().int().min(1).max(3) });
 const submitSchema = z.object({ level: z.number().int().min(1).max(3), answers: z.record(z.string(), z.number().int().min(0).max(3)) });
@@ -16,7 +18,7 @@ function summarize(rows: Attempt[]) {
   });
 }
 
-async function assertUnlocked(admin: Awaited<ReturnType<typeof import("@/integrations/supabase/client.server")>>["supabaseAdmin"], userId:string, level:number) {
+async function assertUnlocked(admin: SupabaseClient<Database>, userId:string, level:number) {
   if (level === 1) return;
   const { data } = await admin.from("quiz_attempts").select("passed").eq("user_id",userId).eq("level",level-1).eq("passed",true).limit(1);
   if (!data?.length) throw new Error(`Selesaikan Level ${level-1} dengan nilai minimal 70% terlebih dahulu.`);
