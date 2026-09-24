@@ -133,10 +133,11 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1.15fr_.8fr_1fr]">
         <div className="text-center md:text-left">
           <div className="flex items-center justify-center gap-3 md:justify-start">
-            <img src={maskot} alt="Maskot koin FINANCIAL LAB" width={56} height={56} className="mascot-float h-14 w-14 shrink-0" loading="lazy" />
+            <img src={maskot} alt="Maskot koin FINANCIAL LAB — LENTERA" width={56} height={56} className="mascot-float h-14 w-14 shrink-0" loading="lazy" />
             <div>
-              <p className="font-display text-lg font-extrabold">FINANCIAL LAB</p>
-              <p className="text-xs font-bold text-muted-foreground">Uangku, Mimpiku, Masa Depanku</p>
+              <p className="font-display text-lg font-extrabold">FINANCIAL LAB — LENTERA</p>
+              <p className="text-xs font-bold text-muted-foreground">Laboratorium Literasi &amp; Numerasi Finansial</p>
+              <p className="mt-0.5 text-[11px] font-bold text-primary">by YUNI LATIFA</p>
             </div>
           </div>
           <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground md:mx-0">
@@ -155,7 +156,7 @@ export function Footer() {
         </nav>
 
         <div className="text-center md:text-left">
-          <p className="font-display text-sm font-extrabold">Terhubung dengan BUNIEDU</p>
+          <p className="font-display text-sm font-extrabold">Terhubung dengan YUNI LATIFA</p>
           <a
             href="https://www.tiktok.com/@buni_edu"
             target="_blank"
