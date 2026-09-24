@@ -4,7 +4,7 @@ import { levelDari, rupiah, useLms, keluar } from "@/lib/lms-store";
 import maskot from "@/assets/maskot-koin.png";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { BookOpen, GraduationCap, House, Music2, ShieldCheck, Sparkles } from "lucide-react";
+import { BookOpen, GraduationCap, House, Music2, Newspaper, ShieldCheck, Sparkles } from "lucide-react";
 
 const NAV = [
   { to: "/dashboard", label: "Beranda", emoji: "🏠" },
@@ -146,6 +146,7 @@ export function Footer() {
           <div className="mt-3 flex flex-wrap justify-center gap-2 md:flex-col md:items-start">
             <Link to="/" className="footer-link"><House className="h-4 w-4" /> Beranda</Link>
             <Link to="/materi" className="footer-link"><BookOpen className="h-4 w-4" /> Materi</Link>
+            <Link to="/news" className="footer-link"><Newspaper className="h-4 w-4" /> NEWS</Link>
             <Link to="/admin/login" className="footer-link"><GraduationCap className="h-4 w-4" /> Area Guru</Link>
           </div>
         </nav>

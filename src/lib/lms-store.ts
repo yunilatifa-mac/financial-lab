@@ -47,6 +47,21 @@ export type ProyekKeuangan = {
   tanggal: string;
 };
 
+export type NewsReflection = {
+  baru: string;
+  alasan: string;
+  kebiasaan: string;
+  tanggal: string;
+};
+
+export type NewsProgress = {
+  readIds: string[];
+  learnedIds: string[];
+  relatedOpenedIds: string[];
+  numeracyDone: boolean;
+  reflections: NewsReflection[];
+};
+
 export type LmsState = {
   masuk: boolean;
   nama: string;
@@ -64,6 +79,7 @@ export type LmsState = {
   babSelesai: string[];
   refleksiBab: Record<string, string>;
   proyekAkhir: ProyekKeuangan | null;
+  newsProgress: NewsProgress;
   liveSession: { teacherToken?: string; studentToken?: string; participantId?: string; code?: string } | null;
 };
 
@@ -86,6 +102,13 @@ const initial: LmsState = {
   babSelesai: [],
   refleksiBab: {},
   proyekAkhir: null,
+  newsProgress: {
+    readIds: [],
+    learnedIds: [],
+    relatedOpenedIds: [],
+    numeracyDone: false,
+    reflections: [],
+  },
   liveSession: null,
 };
 
