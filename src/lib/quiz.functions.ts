@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { questionsFor, type QuizKind, type QuizSkill } from "@/lib/quiz-data";
+import { questionsFor } from "@/lib/quiz-data";
+import type { QuizKind, QuizSkill } from "@/lib/quiz-public";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 

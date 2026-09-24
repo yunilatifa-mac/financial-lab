@@ -1,5 +1,4 @@
-export type QuizKind = "literacy" | "numeracy" | "integration";
-export type QuizSkill = "priority" | "calculation" | "saving" | "data" | "security" | "planning";
+import type { QuizKind, QuizSkill } from "@/lib/quiz-public";
 export type QuizQuestion = {
   id: string;
   level: 1 | 2 | 3;
@@ -51,12 +50,6 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     { id:"l3q9",kind:"integration",skill:"data",prompt:"Jurnal menunjukkan pemasukan Rp50.000, kebutuhan Rp22.000, keinginan Rp18.000, tabungan Rp10.000. Apa evaluasi terbaik?",options:["Catatan tidak seimbang","Semua uang sudah direncanakan, tetapi keinginan dapat dikurangi untuk menambah tabungan","Tabungan harus nol","Belanja harus ditambah"],correct:1,explanation:"Total alokasi tepat Rp50.000. Mengurangi keinginan dapat memperkuat tujuan tabungan." },
     { id:"l3q10",kind:"integration",skill:"calculation",prompt:"Toko A: 2 buku @Rp12.000. Toko B: 2 buku total Rp26.000 dengan hadiah stiker. Jika buku dibutuhkan, pilihan hemat adalah...",options:["Toko A, hemat Rp2.000","Toko B, hemat Rp2.000","Sama saja","Beli keduanya"],correct:0,explanation:"Toko A total Rp24.000, jadi lebih hemat Rp2.000. Hadiah tidak membuat harga lebih murah." },
   ]),
-];
-
-export const LEVEL_INFO = [
-  { level: 1 as const, emoji: "🪙", title: "Kenal Uangku", action: "Kenali → Hitung → Pilih" },
-  { level: 2 as const, emoji: "🐷", title: "Jago Atur Uang", action: "Pahami → Hitung → Bandingkan → Tentukan" },
-  { level: 3 as const, emoji: "🏆", title: "Master Uang Saku", action: "Analisis → Hitung → Evaluasi → Ambil Keputusan" },
 ];
 
 export function questionsFor(level: number) { return QUIZ_QUESTIONS.filter((item) => item.level === level); }
