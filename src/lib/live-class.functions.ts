@@ -13,6 +13,7 @@ import {
   type LiveValue,
 } from "./live-class.schemas";
 import type { Database } from "@/integrations/supabase/types";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function randomCode(length: number) {
@@ -49,7 +50,13 @@ function sessionDto(row: SessionRow) {
   return { id: row.id, code: row.code, title: row.title, missionSlug: row.mission_slug, currentStep: row.current_step, sequenceLocked: row.sequence_locked, durationMinutes: row.duration_minutes, status: row.status, teacherJournal: row.teacher_journal, startedAt: row.started_at, createdAt: row.created_at };
 }
 
-export const createLiveSession = createServerFn({ method: "POST" }).inputValidator((input: unknown) => createSessionSchema.parse(input)).handler(async ({ data }) => {
+async function requireAdmin(context: { supabase: { from: (table: "user_roles") => any }; userId: string }) {
+  const { data } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId).eq("role", "admin").maybeSingle();
+  if (!data) throw new Error("Akses khusus guru dan admin.");
+}
+
+export const createLiveSession = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => createSessionSchema.parse(input)).handler(async ({ data, context }) => {
+  await requireAdmin(context);
   const client = await admin();
   const teacherToken = randomToken();
   for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -72,7 +79,8 @@ export const joinLiveSession = createServerFn({ method: "POST" }).inputValidator
   return { studentToken, session: sessionDto(session), participantId: participant.id };
 });
 
-export const getTeacherSnapshot = createServerFn({ method: "POST" }).inputValidator((input: unknown) => teacherTokenSchema.parse(input)).handler(async ({ data }): Promise<TeacherSnapshot> => {
+export const getTeacherSnapshot = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => teacherTokenSchema.parse(input)).handler(async ({ data, context }): Promise<TeacherSnapshot> => {
+  await requireAdmin(context);
   const client = await admin();
   const session = await teacherSession(data.teacherToken);
   const [{ data: participants, error: pe }, { data: submissions, error: se }, { data: assessments, error: ae }] = await Promise.all([
@@ -103,7 +111,8 @@ export const getStudentSnapshot = createServerFn({ method: "POST" }).inputValida
   };
 });
 
-export const updateLiveSession = createServerFn({ method: "POST" }).inputValidator((input: unknown) => updateSessionSchema.parse(input)).handler(async ({ data }) => {
+export const updateLiveSession = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => updateSessionSchema.parse(input)).handler(async ({ data, context }) => {
+  await requireAdmin(context);
   const client = await admin();
   const session = await teacherSession(data.teacherToken);
   const patch: SessionUpdate = {};
@@ -116,7 +125,8 @@ export const updateLiveSession = createServerFn({ method: "POST" }).inputValidat
   return { ok: true };
 });
 
-export const assignLiveGroups = createServerFn({ method: "POST" }).inputValidator((input: unknown) => assignGroupsSchema.parse(input)).handler(async ({ data }) => {
+export const assignLiveGroups = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => assignGroupsSchema.parse(input)).handler(async ({ data, context }) => {
+  await requireAdmin(context);
   const client = await admin();
   const session = await teacherSession(data.teacherToken);
   await Promise.all(data.assignments.map(async (item) => {
