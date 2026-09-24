@@ -4,8 +4,8 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const usernameSchema = z.string().trim().toLowerCase().regex(/^[a-z0-9._-]{3,30}$/);
 const passwordSchema = z.string().min(6).max(72);
-const emailFor = (username: string) => `${username}@siswa.cerdas-finansial.local`;
-const adminEmailFor = (username: string) => `${username}@admin.cerdas-finansial.local`;
+const emailFor = (username: string) => `${username}@siswa.cerdasfinansial.app`;
+const adminEmailFor = (username: string) => `${username}@admin.cerdasfinansial.app`;
 
 const registerSchema = z.object({
   username: usernameSchema,
