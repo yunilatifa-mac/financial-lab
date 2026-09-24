@@ -37,9 +37,9 @@ const IKON = ["🐷", "🪙", "👛", "🧮", "🎯", "📈", "⭐", "🏅"];
 
 const MENU_UTAMA = [
   { to: "/", label: "Beranda", icon: Home },
+  { to: "/news", label: "NEWS", icon: Newspaper },
   { to: "/materi", label: "Materi", icon: BookOpen },
   { to: "/misi", label: "Misi Finansial", icon: Target },
-  { to: "/news", label: "NEWS", icon: Newspaper },
   { to: "/masuk", label: "Registrasi", icon: UserPlus },
   { to: "/admin/login", label: "Area Guru", icon: GraduationCap },
 ] as const;
@@ -57,13 +57,14 @@ function Landing() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Menu utama">
+          <nav className="hidden items-center gap-2 md:flex" aria-label="Menu utama">
             {MENU_UTAMA.map(({ to, label, icon: Icon }) => (
               <Link
                 key={to}
                 to={to}
-                className="press inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-muted-foreground hover:bg-sky-soft hover:text-foreground"
-                activeProps={{ className: "bg-sky-soft text-foreground" }}
+                activeOptions={{ exact: to === "/" }}
+                className="menu-raised inline-flex items-center gap-2 px-3 py-2 text-sm font-bold text-muted-foreground"
+                activeProps={{ className: "menu-raised-active text-primary" }}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 {label}
@@ -76,13 +77,14 @@ function Landing() {
           </span>
         </div>
 
-        <nav className="grid grid-cols-6 border-t border-border/60 md:hidden" aria-label="Menu utama ponsel">
+        <nav className="grid grid-cols-6 gap-1 border-t border-border/60 px-1.5 pb-2 pt-2 md:hidden" aria-label="Menu utama ponsel">
           {MENU_UTAMA.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}
-              className="flex min-w-0 flex-col items-center gap-1 px-1 py-2 text-[11px] font-bold text-muted-foreground transition-colors hover:bg-sky-soft"
-              activeProps={{ className: "bg-sky-soft text-primary" }}
+              activeOptions={{ exact: to === "/" }}
+              className="menu-raised flex min-w-0 flex-col items-center gap-1 px-1 py-1.5 text-[10px] font-bold text-muted-foreground"
+              activeProps={{ className: "menu-raised-active text-primary" }}
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{label}</span>
