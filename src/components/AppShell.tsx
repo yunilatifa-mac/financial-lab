@@ -4,6 +4,7 @@ import { levelDari, rupiah, useLms, keluar } from "@/lib/lms-store";
 import maskot from "@/assets/maskot-koin.png";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { BookOpen, GraduationCap, House, Music2, ShieldCheck, Sparkles } from "lucide-react";
 
 const NAV = [
   { to: "/dashboard", label: "Beranda", emoji: "🏠" },
@@ -122,21 +123,57 @@ export function Saldo() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/60 bg-background/70 px-4 py-10">
-      <div className="mx-auto grid max-w-5xl gap-3 text-center">
-        <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-display font-extrabold">
-          <span>💰 Kenali uangmu</span>
-          <span>🧮 Hitung dengan cerdas</span>
-          <span>🧠 Pikirkan pilihannya</span>
-          <span>🎯 Tentukan keputusanmu</span>
-          <span>🌱 Wujudkan mimpimu</span>
+    <footer className="relative overflow-hidden border-t border-border/60 bg-background/85 px-4 py-10 sm:py-12">
+      <div className="footer-sparkle pointer-events-none absolute right-[8%] top-8 text-2xl" aria-hidden="true">✦</div>
+      <div className="footer-sparkle pointer-events-none absolute bottom-12 left-[7%] text-lg [animation-delay:700ms]" aria-hidden="true">●</div>
+
+      <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1.15fr_.8fr_1fr]">
+        <div className="text-center md:text-left">
+          <div className="flex items-center justify-center gap-3 md:justify-start">
+            <img src={maskot} alt="Maskot koin FINANCIAL LAB" width={56} height={56} className="mascot-float h-14 w-14 shrink-0" loading="lazy" />
+            <div>
+              <p className="font-display text-lg font-extrabold">FINANCIAL LAB</p>
+              <p className="text-xs font-bold text-muted-foreground">Uangku, Mimpiku, Masa Depanku</p>
+            </div>
+          </div>
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground md:mx-0">
+            Belajar mengelola uang hari ini, belajar mengambil keputusan untuk masa depan.
+          </p>
         </div>
-        <p className="text-sm text-muted-foreground">
-          “Belajar mengelola uang hari ini, belajar mengambil keputusan untuk masa depan.”
-        </p>
-        <p className="mx-auto max-w-2xl rounded-2xl bg-mint-soft p-3 text-xs text-secondary-foreground">
-          🛡️ Jaga informasi pribadimu. Jangan membagikan password, PIN, OTP, atau data penting kepada
-          orang lain.
+
+        <nav className="text-center md:text-left" aria-label="Tautan bagian bawah">
+          <p className="font-display text-sm font-extrabold">Jelajahi</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-2 md:flex-col md:items-start">
+            <Link to="/" className="footer-link"><House className="h-4 w-4" /> Beranda</Link>
+            <Link to="/materi" className="footer-link"><BookOpen className="h-4 w-4" /> Materi</Link>
+            <Link to="/admin/login" className="footer-link"><GraduationCap className="h-4 w-4" /> Area Guru</Link>
+          </div>
+        </nav>
+
+        <div className="text-center md:text-left">
+          <p className="font-display text-sm font-extrabold">Terhubung dengan BUNIEDU</p>
+          <a
+            href="https://www.tiktok.com/@buni_edu"
+            target="_blank"
+            rel="noreferrer"
+            className="press mx-auto mt-3 inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 font-display text-sm font-extrabold shadow-soft md:mx-0"
+            aria-label="Buka TikTok BUNIEDU @buni_edu"
+          >
+            <Music2 className="h-4 w-4 text-primary" aria-hidden="true" />
+            @buni_edu
+          </a>
+          <p className="mt-3 inline-flex items-start justify-center gap-2 text-xs leading-relaxed text-muted-foreground md:justify-start">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-secondary-foreground" aria-hidden="true" />
+            Jangan pernah membagikan kata sandi, PIN, OTP, atau data pribadi.
+          </p>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-8 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-border/70 pt-5 text-center text-xs text-muted-foreground sm:flex-row sm:text-left">
+        <p>© 2026 BUNIEDU. Pendidikan finansial yang ramah anak.</p>
+        <p className="inline-flex items-center gap-1.5 font-bold text-foreground">
+          <Sparkles className="h-3.5 w-3.5 text-accent-foreground" aria-hidden="true" />
+          Bijak • Aman • Bertanggung jawab
         </p>
       </div>
     </footer>
