@@ -75,14 +75,15 @@ export const prepareAdminLogin = createServerFn({ method: "POST" })
     if (!valid) throw new Error("Username atau password tidak sesuai.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const email = adminEmailFor(expectedUsername.toLowerCase());
+    const sessionPassword = `${crypto.randomUUID()}Aa7!`;
     const { data: users } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1000 });
     let user = users.users.find((item) => item.email === email);
     if (!user) {
-      const { data: created, error } = await supabaseAdmin.auth.admin.createUser({ email, password: expectedPassword, email_confirm: true, user_metadata: { username: expectedUsername, display_name: "Super Admin" } });
+      const { data: created, error } = await supabaseAdmin.auth.admin.createUser({ email, password: sessionPassword, email_confirm: true, user_metadata: { username: expectedUsername, display_name: "Super Admin" } });
       if (error || !created.user) throw new Error("Akun admin belum dapat disiapkan.");
       user = created.user;
     } else {
-      const { data: updated, error } = await supabaseAdmin.auth.admin.updateUserById(user.id, { password: expectedPassword });
+      const { data: updated, error } = await supabaseAdmin.auth.admin.updateUserById(user.id, { password: sessionPassword });
       if (error || !updated.user) throw new Error("Akun admin belum dapat diperbarui.");
       user = updated.user;
     }
@@ -90,7 +91,7 @@ export const prepareAdminLogin = createServerFn({ method: "POST" })
       supabaseAdmin.from("profiles").upsert({ user_id: user.id, username: expectedUsername.toLowerCase(), display_name: "Super Admin", class_name: "Guru", allowance_amount: 0, allowance_period: "harian" }),
       supabaseAdmin.from("user_roles").upsert({ user_id: user.id, role: "admin" }, { onConflict: "user_id,role" }),
     ]);
-    return { email };
+    return { email, sessionPassword };
   });
 
 export const getMyProfile = createServerFn({ method: "GET" })
