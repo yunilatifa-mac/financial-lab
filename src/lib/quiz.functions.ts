@@ -37,7 +37,8 @@ export const getQuizQuestions = createServerFn({ method:"POST" }).middleware([re
 });
 
 export const submitQuizAttempt = createServerFn({ method:"POST" }).middleware([requireSupabaseAuth]).validator((input:unknown)=>submitSchema.parse(input)).handler(async ({ data, context }) => {
-  await assertUnlocked(context.supabase,context.userId,data.level);
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  await assertUnlocked(supabaseAdmin,context.userId,data.level);
   const questions=questionsFor(data.level);
   if (questions.length!==10 || questions.some((item)=>data.answers[item.id]===undefined)) throw new Error("Jawab semua soal sebelum menyelesaikan level.");
   const correct=questions.filter((item)=>data.answers[item.id]===item.correct);
@@ -46,9 +47,9 @@ export const submitQuizAttempt = createServerFn({ method:"POST" }).middleware([r
   const totalScore=correct.length*10, passed=totalScore>=70;
   const labels:Record<QuizSkill,string>={priority:"Prioritas",calculation:"Operasi Hitung",saving:"Menabung",data:"Membaca Data",security:"Keamanan",planning:"Perencanaan"};
   const practiceAreas=Array.from(new Set(questions.filter((item)=>data.answers[item.id]!==item.correct).map((item)=>labels[item.skill]))).slice(0,3);
-  const { count }=await context.supabase.from("quiz_attempts").select("id",{count:"exact",head:true}).eq("user_id",context.userId).eq("level",data.level);
+  const { count }=await supabaseAdmin.from("quiz_attempts").select("id",{count:"exact",head:true}).eq("user_id",context.userId).eq("level",data.level);
   const attemptNumber=(count ?? 0)+1, points=correct.length*5+(passed?25:0);
-  const { error }=await context.supabase.from("quiz_attempts").insert({user_id:context.userId,level:data.level,attempt_number:attemptNumber,answers:data.answers,literacy_score:literacyScore,numeracy_score:numeracyScore,integration_score:integrationScore,total_score:totalScore,passed,practice_areas:practiceAreas,points});
+  const { error }=await supabaseAdmin.from("quiz_attempts").insert({user_id:context.userId,level:data.level,attempt_number:attemptNumber,answers:data.answers,literacy_score:literacyScore,numeracy_score:numeracyScore,integration_score:integrationScore,total_score:totalScore,passed,practice_areas:practiceAreas,points});
   if(error) throw new Error("Hasil kuis belum dapat disimpan.");
   await context.supabase.from("student_activity_logs").insert({user_id:context.userId,activity_type:"quiz_attempt",activity_label:`Kuis Level ${data.level}: ${totalScore}%`,metadata:{level:data.level,totalScore,passed}});
   return {level:data.level,attemptNumber,literacyScore,numeracyScore,integrationScore,totalScore,passed,practiceAreas,points,correctAnswers:Object.fromEntries(questions.map((item)=>[item.id,item.correct])),explanations:Object.fromEntries(questions.map((item)=>[item.id,item.explanation]))};
