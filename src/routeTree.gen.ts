@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EvaluasiRouteImport } from './routes/evaluasi'
+import { Route as GuruRouteImport } from './routes/guru'
 import { Route as KalkulatorRouteImport } from './routes/kalkulator'
 import { Route as KelasRouteImport } from './routes/kelas'
 import { Route as MasukRouteImport } from './routes/masuk'
@@ -25,6 +26,7 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as MisiIndexRouteImport } from './routes/misi/index'
 import { Route as MisiSlugRouteImport } from './routes/misi/$slug'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminKelasRouteImport } from './routes/_authenticated/admin/kelas'
 
 const IndexRoute = IndexRouteImport.update({
@@ -44,6 +46,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const EvaluasiRoute = EvaluasiRouteImport.update({
   id: '/evaluasi',
   path: '/evaluasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuruRoute = GuruRouteImport.update({
+  id: '/guru',
+  path: '/guru',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KalkulatorRoute = KalkulatorRouteImport.update({
@@ -106,6 +113,11 @@ const MisiSlugRoute = MisiSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => MisiRouteRoute,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
 const AuthenticatedAdminKelasRoute = AuthenticatedAdminKelasRouteImport.update({
   id: '/kelas',
   path: '/kelas',
@@ -117,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/misi': typeof MisiRouteRouteWithChildren
   '/dashboard': typeof DashboardRoute
   '/evaluasi': typeof EvaluasiRoute
+  '/guru': typeof GuruRoute
   '/kalkulator': typeof KalkulatorRoute
   '/kelas': typeof KelasRoute
   '/masuk': typeof MasukRoute
@@ -129,11 +142,13 @@ export interface FileRoutesByFullPath {
   '/misi/$slug': typeof MisiSlugRoute
   '/misi/': typeof MisiIndexRoute
   '/admin/kelas': typeof AuthenticatedAdminKelasRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/evaluasi': typeof EvaluasiRoute
+  '/guru': typeof GuruRoute
   '/kalkulator': typeof KalkulatorRoute
   '/kelas': typeof KelasRoute
   '/masuk': typeof MasukRoute
@@ -141,11 +156,11 @@ export interface FileRoutesByTo {
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
-  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/misi/$slug': typeof MisiSlugRoute
   '/misi': typeof MisiIndexRoute
   '/admin/kelas': typeof AuthenticatedAdminKelasRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -154,6 +169,7 @@ export interface FileRoutesById {
   '/misi': typeof MisiRouteRouteWithChildren
   '/dashboard': typeof DashboardRoute
   '/evaluasi': typeof EvaluasiRoute
+  '/guru': typeof GuruRoute
   '/kalkulator': typeof KalkulatorRoute
   '/kelas': typeof KelasRoute
   '/masuk': typeof MasukRoute
@@ -166,6 +182,7 @@ export interface FileRoutesById {
   '/misi/$slug': typeof MisiSlugRoute
   '/misi/': typeof MisiIndexRoute
   '/_authenticated/admin/kelas': typeof AuthenticatedAdminKelasRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -174,6 +191,7 @@ export interface FileRouteTypes {
     | '/misi'
     | '/dashboard'
     | '/evaluasi'
+    | '/guru'
     | '/kalkulator'
     | '/kelas'
     | '/masuk'
@@ -186,11 +204,13 @@ export interface FileRouteTypes {
     | '/misi/$slug'
     | '/misi/'
     | '/admin/kelas'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/dashboard'
     | '/evaluasi'
+    | '/guru'
     | '/kalkulator'
     | '/kelas'
     | '/masuk'
@@ -198,11 +218,11 @@ export interface FileRouteTypes {
     | '/news'
     | '/portofolio'
     | '/rencana'
-    | '/admin'
     | '/admin/login'
     | '/misi/$slug'
     | '/misi'
     | '/admin/kelas'
+    | '/admin'
   id:
     | '__root__'
     | '/'
@@ -210,6 +230,7 @@ export interface FileRouteTypes {
     | '/misi'
     | '/dashboard'
     | '/evaluasi'
+    | '/guru'
     | '/kalkulator'
     | '/kelas'
     | '/masuk'
@@ -222,6 +243,7 @@ export interface FileRouteTypes {
     | '/misi/$slug'
     | '/misi/'
     | '/_authenticated/admin/kelas'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -230,6 +252,7 @@ export interface RootRouteChildren {
   MisiRouteRoute: typeof MisiRouteRouteWithChildren
   DashboardRoute: typeof DashboardRoute
   EvaluasiRoute: typeof EvaluasiRoute
+  GuruRoute: typeof GuruRoute
   KalkulatorRoute: typeof KalkulatorRoute
   KelasRoute: typeof KelasRoute
   MasukRoute: typeof MasukRoute
@@ -268,6 +291,13 @@ declare module '@tanstack/react-router' {
       path: '/evaluasi'
       fullPath: '/evaluasi'
       preLoaderRoute: typeof EvaluasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guru': {
+      id: '/guru'
+      path: '/guru'
+      fullPath: '/guru'
+      preLoaderRoute: typeof GuruRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kalkulator': {
@@ -354,6 +384,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MisiSlugRouteImport
       parentRoute: typeof MisiRouteRoute
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/kelas': {
       id: '/_authenticated/admin/kelas'
       path: '/kelas'
@@ -366,11 +403,13 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminKelasRoute: typeof AuthenticatedAdminKelasRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
     AuthenticatedAdminKelasRoute: AuthenticatedAdminKelasRoute,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   }
 
 const AuthenticatedAdminRouteRouteWithChildren =
@@ -409,6 +448,7 @@ const rootRouteChildren: RootRouteChildren = {
   MisiRouteRoute: MisiRouteRouteWithChildren,
   DashboardRoute: DashboardRoute,
   EvaluasiRoute: EvaluasiRoute,
+  GuruRoute: GuruRoute,
   KalkulatorRoute: KalkulatorRoute,
   KelasRoute: KelasRoute,
   MasukRoute: MasukRoute,
