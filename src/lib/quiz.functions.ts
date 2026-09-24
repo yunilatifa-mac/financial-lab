@@ -31,13 +31,12 @@ export const getQuizProgress = createServerFn({ method:"GET" }).middleware([requ
   return { levels:summarize((data ?? []) as Attempt[]), totalPoints:(data ?? []).reduce((sum,row) => sum+row.points,0) };
 });
 
-export const getQuizQuestions = createServerFn({ method:"POST" }).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>levelSchema.parse(input)).handler(async ({ data, context }) => {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  await assertUnlocked(supabaseAdmin,context.userId,data.level);
+export const getQuizQuestions = createServerFn({ method:"POST" }).middleware([requireSupabaseAuth]).validator((input:unknown)=>levelSchema.parse(input)).handler(async ({ data, context }) => {
+  await assertUnlocked(context.supabase,context.userId,data.level);
   return questionsFor(data.level).map(({correct,explanation,...question})=>question);
 });
 
-export const submitQuizAttempt = createServerFn({ method:"POST" }).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>submitSchema.parse(input)).handler(async ({ data, context }) => {
+export const submitQuizAttempt = createServerFn({ method:"POST" }).middleware([requireSupabaseAuth]).validator((input:unknown)=>submitSchema.parse(input)).handler(async ({ data, context }) => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   await assertUnlocked(supabaseAdmin,context.userId,data.level);
   const questions=questionsFor(data.level);
@@ -52,6 +51,6 @@ export const submitQuizAttempt = createServerFn({ method:"POST" }).middleware([r
   const attemptNumber=(count ?? 0)+1, points=correct.length*5+(passed?25:0);
   const { error }=await supabaseAdmin.from("quiz_attempts").insert({user_id:context.userId,level:data.level,attempt_number:attemptNumber,answers:data.answers,literacy_score:literacyScore,numeracy_score:numeracyScore,integration_score:integrationScore,total_score:totalScore,passed,practice_areas:practiceAreas,points});
   if(error) throw new Error("Hasil kuis belum dapat disimpan.");
-  await supabaseAdmin.from("student_activity_logs").insert({user_id:context.userId,activity_type:"quiz_attempt",activity_label:`Kuis Level ${data.level}: ${totalScore}%`,metadata:{level:data.level,totalScore,passed}});
+  await context.supabase.from("student_activity_logs").insert({user_id:context.userId,activity_type:"quiz_attempt",activity_label:`Kuis Level ${data.level}: ${totalScore}%`,metadata:{level:data.level,totalScore,passed}});
   return {level:data.level,attemptNumber,literacyScore,numeracyScore,integrationScore,totalScore,passed,practiceAreas,points,correctAnswers:Object.fromEntries(questions.map((item)=>[item.id,item.correct])),explanations:Object.fromEntries(questions.map((item)=>[item.id,item.explanation]))};
 });
