@@ -48,6 +48,7 @@
   --color-blossom: var(--blossom);
   --color-blossom-soft: var(--blossom-soft);
   --color-ink: var(--ink);
+  --color-panel-border: var(--panel-border);
 }
 
 :root {
@@ -83,6 +84,7 @@
   --blossom: oklch(0.77 0.12 5);
   --blossom-soft: oklch(0.95 0.04 5);
   --ink: oklch(0.29 0.045 260);
+  --panel-border: oklch(0.25 0.045 260);
 
   --gradient-hero: linear-gradient(
     150deg,
@@ -95,6 +97,8 @@
   --gradient-sunny: linear-gradient(135deg, var(--sunny), var(--peach));
   --shadow-soft: 0 10px 30px -12px oklch(0.55 0.08 250 / 0.28);
   --shadow-pop: 0 16px 40px -14px oklch(0.6 0.12 240 / 0.35);
+  --shadow-panel: 7px 7px 0 var(--panel-border);
+  --shadow-panel-sm: 4px 4px 0 var(--panel-border);
 }
 
 .dark {
@@ -198,6 +202,28 @@
   background-color: var(--color-sky-soft);
 }
 
+@utility dashboard-panel {
+  border: 2px solid var(--color-panel-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-panel);
+}
+
+@utility dashboard-control {
+  border: 2px solid var(--color-panel-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel-sm);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  &:hover {
+    transform: translateY(-2px);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--color-panel-border);
+  }
+}
+
 @keyframes gentle-rise {
   from {
     opacity: 0;
@@ -284,6 +310,7 @@
   .coin-bob,
   .press,
   .menu-raised,
+  .dashboard-control,
   .footer-link {
     transition: none;
   }
