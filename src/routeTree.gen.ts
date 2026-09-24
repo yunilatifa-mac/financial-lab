@@ -17,7 +17,6 @@ import { Route as GuruRouteImport } from './routes/guru'
 import { Route as KalkulatorRouteImport } from './routes/kalkulator'
 import { Route as KelasRouteImport } from './routes/kelas'
 import { Route as MasukRouteImport } from './routes/masuk'
-import { Route as MateriRouteImport } from './routes/materi'
 import { Route as MisiRouteRouteImport } from './routes/misi/route'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PortofolioRouteImport } from './routes/portofolio'
@@ -66,11 +65,6 @@ const KelasRoute = KelasRouteImport.update({
 const MasukRoute = MasukRouteImport.update({
   id: '/masuk',
   path: '/masuk',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MateriRoute = MateriRouteImport.update({
-  id: '/materi',
-  path: '/materi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MisiRouteRoute = MisiRouteRouteImport.update({
@@ -133,7 +127,6 @@ export interface FileRoutesByFullPath {
   '/kalkulator': typeof KalkulatorRoute
   '/kelas': typeof KelasRoute
   '/masuk': typeof MasukRoute
-  '/materi': typeof MateriRoute
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
@@ -152,7 +145,6 @@ export interface FileRoutesByTo {
   '/kalkulator': typeof KalkulatorRoute
   '/kelas': typeof KelasRoute
   '/masuk': typeof MasukRoute
-  '/materi': typeof MateriRoute
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
@@ -173,7 +165,6 @@ export interface FileRoutesById {
   '/kalkulator': typeof KalkulatorRoute
   '/kelas': typeof KelasRoute
   '/masuk': typeof MasukRoute
-  '/materi': typeof MateriRoute
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
   '/rencana': typeof RencanaRoute
@@ -195,7 +186,6 @@ export interface FileRouteTypes {
     | '/kalkulator'
     | '/kelas'
     | '/masuk'
-    | '/materi'
     | '/news'
     | '/portofolio'
     | '/rencana'
@@ -214,7 +204,6 @@ export interface FileRouteTypes {
     | '/kalkulator'
     | '/kelas'
     | '/masuk'
-    | '/materi'
     | '/news'
     | '/portofolio'
     | '/rencana'
@@ -234,7 +223,6 @@ export interface FileRouteTypes {
     | '/kalkulator'
     | '/kelas'
     | '/masuk'
-    | '/materi'
     | '/news'
     | '/portofolio'
     | '/rencana'
@@ -256,7 +244,6 @@ export interface RootRouteChildren {
   KalkulatorRoute: typeof KalkulatorRoute
   KelasRoute: typeof KelasRoute
   MasukRoute: typeof MasukRoute
-  MateriRoute: typeof MateriRoute
   NewsRoute: typeof NewsRoute
   PortofolioRoute: typeof PortofolioRoute
   RencanaRoute: typeof RencanaRoute
@@ -319,13 +306,6 @@ declare module '@tanstack/react-router' {
       path: '/masuk'
       fullPath: '/masuk'
       preLoaderRoute: typeof MasukRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/materi': {
-      id: '/materi'
-      path: '/materi'
-      fullPath: '/materi'
-      preLoaderRoute: typeof MateriRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/misi': {
@@ -452,7 +432,6 @@ const rootRouteChildren: RootRouteChildren = {
   KalkulatorRoute: KalkulatorRoute,
   KelasRoute: KelasRoute,
   MasukRoute: MasukRoute,
-  MateriRoute: MateriRoute,
   NewsRoute: NewsRoute,
   PortofolioRoute: PortofolioRoute,
   RencanaRoute: RencanaRoute,
