@@ -1,18 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowRight,
   BookOpen,
-  Calculator,
   CheckCircle2,
   ExternalLink,
-  HeartHandshake,
   Lightbulb,
   Newspaper,
   Play,
   ShieldAlert,
-  ShieldCheck,
   Sparkles,
-  Target,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -92,7 +87,7 @@ const NEWS: NewsItem[] = [
       { icon: "🎯", title: "Pelajaran Perencanaan", text: "Rencana sederhana membantu kita merasa lebih siap." },
     ],
     chapters: [
-      { slug: "catat-uangmu", label: "BAB 6 — Catat Uangmu" },
+      { slug: "jurnal-uang", label: "BAB 6 — Catat Uangmu" },
       { slug: "belanja-cerdas", label: "BAB 7 — Belanja Cerdas" },
     ],
   },
