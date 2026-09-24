@@ -1,57 +1,31 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { BarChart3, CheckCircle2, ChevronRight, LockKeyhole, RotateCcw, Trophy } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Gate } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { saveLiveAssessment } from "@/lib/live-class.functions";
-import { liveTokens } from "@/lib/live-client";
+import { supabase } from "@/integrations/supabase/client";
+import { getQuizProgress, getQuizQuestions, submitQuizAttempt } from "@/lib/quiz.functions";
+import { LEVEL_INFO, QUIZ_QUESTIONS, type QuizKind } from "@/lib/quiz-data";
+import { setLms, tambahXp } from "@/lib/lms-store";
 
-export const Route = createFileRoute("/evaluasi")({
-  head: () => ({ meta: [
-    { title: "Cek Perkembanganku — Cerdas Finansial" },
-    { name: "description", content: "Diagnostik dan posttest literasi finansial siswa kelas VI." },
-    { property: "og:title", content: "Cek Perkembanganku — Cerdas Finansial" },
-    { property: "og:description", content: "Bandingkan perkembangan numerasi, argumentasi, keputusan, dan refleksi." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ]}),
-  component: Evaluasi,
-});
+export const Route=createFileRoute("/evaluasi")({head:()=>({meta:[{title:"Kuis Berjenjang — Petualangan Pintar Kelola Uang"},{name:"description",content:"Kuis literasi keuangan dan numerasi Level 1–3 untuk siswa sekolah dasar."},{property:"og:title",content:"Kuis Berjenjang Literasi Keuangan + Numerasi"},{property:"og:description",content:"Kenali uang, hitung, pahami data, tentukan prioritas, dan ambil keputusan."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:QuizPage});
 
-const questions = [
-  ["numeracyScore", "🧮 Numerasi", "Aku dapat menghitung dan memeriksa angka sebelum memilih."],
-  ["argumentationScore", "🗣️ Argumentasi", "Aku dapat memakai bukti untuk menjelaskan alasanku."],
-  ["decisionScore", "🧭 Keputusan", "Aku mempertimbangkan kebutuhan, pilihan, dan akibatnya."],
-  ["reflectionScore", "🌱 Refleksi", "Aku dapat menjelaskan perubahan cara berpikirku."],
-] as const;
+type LevelStatus=Awaited<ReturnType<typeof getQuizProgress>>["levels"][number];
+type QuizResult=Awaited<ReturnType<typeof submitQuizAttempt>>;
+type PublicQuestion=Omit<(typeof QUIZ_QUESTIONS)[number],"correct"|"explanation">;
 
-type Scores = { numeracyScore: number; argumentationScore: number; decisionScore: number; reflectionScore: number };
-const initial: Scores = { numeracyScore: 1, argumentationScore: 1, decisionScore: 1, reflectionScore: 1 };
-
-function Evaluasi() {
-  const save = useServerFn(saveLiveAssessment);
-  const [phase, setPhase] = useState<"diagnostic" | "posttest">("diagnostic");
-  const [scores, setScores] = useState(initial);
-  const [notes, setNotes] = useState("");
-  const [busy, setBusy] = useState(false);
-  const total = Object.values(scores).reduce((a, b) => a + b, 0);
-  return <Gate><section className="mx-auto max-w-3xl">
-    <p className="font-bold text-primary">📊 CEK PERKEMBANGANKU</p><h1 className="text-3xl">Sebelum dan Sesudah Belajar</h1>
-    <p className="mt-2 text-muted-foreground">Bukan nilai uang dan bukan ranking. Jawab jujur agar perkembanganmu terlihat.</p>
-    <div className="surface-card mt-6 p-5 sm:p-7">
-      <div className="grid grid-cols-2 gap-2 rounded-xl bg-muted p-1">
-        <Button variant={phase === "diagnostic" ? "default" : "ghost"} onClick={() => setPhase("diagnostic")}>Sebelum belajar</Button>
-        <Button variant={phase === "posttest" ? "default" : "ghost"} onClick={() => setPhase("posttest")}>Sesudah belajar</Button>
-      </div>
-      <div className="mt-6 grid gap-5">{questions.map(([key, title, text]) => <div key={key}>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3"><div><h2 className="text-lg">{title}</h2><p className="text-sm text-muted-foreground">{text}</p></div><b>{scores[key]} / 4</b></div>
-        <div className="mt-3 grid grid-cols-4 gap-2">{[1,2,3,4].map((value) => <Button key={value} variant={scores[key] === value ? "default" : "outline"} onClick={() => setScores((old) => ({ ...old, [key]: value }))}>{value}</Button>)}</div>
-      </div>)}</div>
-      <Progress className="mt-6" value={(total / 16) * 100} />
-      <label className="mt-5 grid gap-2 font-bold">Catatan singkat<textarea value={notes} onChange={(event) => setNotes(event.target.value.slice(0,1000))} maxLength={1000} placeholder="Apa yang terasa mudah atau masih ingin kamu latih?" className="min-h-24 rounded-2xl border bg-background p-4 font-normal" /></label>
-      <Button disabled={busy} className="mt-5 w-full" size="lg" onClick={async () => { const studentToken = liveTokens.getStudent(); if (!studentToken) { toast.error("Gabung ke kelas langsung terlebih dahulu."); return; } setBusy(true); try { await save({ data: { studentToken, phase, ...scores, notes } }); toast.success(phase === "diagnostic" ? "Diagnostik tersimpan." : "Posttest tersimpan. Perkembanganmu siap dibandingkan!"); } catch (error) { toast.error(error instanceof Error ? error.message : "Evaluasi belum tersimpan."); } finally { setBusy(false); } }}>Simpan {phase === "diagnostic" ? "Diagnostik" : "Posttest"}</Button>
-    </div>
-  </section></Gate>;
-}
+function QuizPage(){const loadProgress=useServerFn(getQuizProgress);const loadQuestions=useServerFn(getQuizQuestions);const submit=useServerFn(submitQuizAttempt);const [statuses,setStatuses]=useState<LevelStatus[]>([]);const [totalPoints,setTotalPoints]=useState(0);const [level,setLevel]=useState<number|null>(null);const [questions,setQuestions]=useState<PublicQuestion[]>([]);const [index,setIndex]=useState(0);const [answers,setAnswers]=useState<Record<string,number>>({});const [busy,setBusy]=useState(false);const [result,setResult]=useState<QuizResult|null>(null);const current=questions[index];
+ const refresh=async()=>{try{const data=await loadProgress();setStatuses(data.levels);setTotalPoints(data.totalPoints)}catch(error){const {data}=await supabase.auth.getUser();if(!data.user)toast.error("Masuk sebagai siswa untuk menyimpan hasil kuis.");else toast.error(error instanceof Error?error.message:"Progres belum dapat dimuat.")}};
+ useEffect(()=>{void refresh()},[]);
+ const unlocked=(value:number)=>value===1||Boolean(statuses.find((item)=>item.level===value-1)?.best?.passed);
+ const start=async(value:number)=>{if(!unlocked(value)){toast.error(`Selesaikan Level ${value-1} dengan nilai minimal 70% terlebih dahulu.`);return}setBusy(true);try{const data=await loadQuestions({data:{level:value}});setQuestions(data as PublicQuestion[]);setLevel(value);setIndex(0);setAnswers({});setResult(null)}catch(error){toast.error(error instanceof Error?error.message:"Kuis belum dapat dibuka.")}finally{setBusy(false)}};
+ const finish=async()=>{if(!level)return;setBusy(true);try{const data=await submit({data:{level,answers}});setResult(data);if(data.passed){tambahXp(data.points,level===3?"master":level===2?"atur":"hitung")}else setLms((old)=>({xp:old.xp+data.points}));await refresh()}catch(error){toast.error(error instanceof Error?error.message:"Hasil belum tersimpan.")}finally{setBusy(false)}};
+ if(level&&current&&!result)return <Gate><section className="mx-auto max-w-3xl"><QuizHeader level={level} index={index}/><div className="mt-5 rounded-lg border bg-card p-5 sm:p-7"><div className="flex flex-wrap items-center justify-between gap-2"><KindTag kind={current.kind}/><span className="text-sm font-bold">Soal {index+1} dari 10</span></div><Progress className="mt-4" value={(index+1)*10}/>{current.context&&<div className="mt-5 overflow-hidden rounded-md border"><table className="w-full text-sm"><tbody>{current.context.map((row)=><tr key={row.label} className="border-b last:border-0"><th className="bg-muted p-3 text-left">{row.label}</th><td className="p-3 font-bold">{row.value}</td></tr>)}</tbody></table></div>}<h2 className="mt-6 text-xl leading-relaxed">{current.prompt}</h2><div className="mt-5 grid gap-3">{current.options.map((option,optionIndex)=><Button key={option} variant={answers[current.id]===optionIndex?"default":"outline"} className="h-auto min-h-12 justify-start whitespace-normal px-4 py-3 text-left" onClick={()=>setAnswers((old)=>({...old,[current.id]:optionIndex}))}><span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-muted text-foreground">{String.fromCharCode(65+optionIndex)}</span>{option}</Button>)}</div><div className="mt-6 flex justify-between"><Button variant="outline" disabled={index===0} onClick={()=>setIndex((old)=>old-1)}>Kembali</Button>{index<9?<Button disabled={answers[current.id]===undefined} onClick={()=>setIndex((old)=>old+1)}>Lanjut<ChevronRight/></Button>:<Button disabled={answers[current.id]===undefined||busy} onClick={()=>void finish()}><Trophy/>Lihat Hasil</Button>}</div></div></section></Gate>;
+ if(result)return <Gate><ResultView result={result} onRetry={()=>void start(result.level)} onHome={()=>{setLevel(null);setResult(null);setQuestions([])}}/></Gate>;
+ return <Gate><section><div className="rounded-lg border bg-card p-6 sm:p-8"><p className="font-bold text-primary">🎮 LMS KUIS TERINTEGRASI</p><h1 className="mt-2 text-3xl sm:text-4xl">Petualangan Pintar Kelola Uang</h1><p className="mt-2 text-lg font-bold text-muted-foreground">Literasi Keuangan + Numerasi</p><p className="mt-4 max-w-3xl">Kenali uang → Hitung uang → Pahami data → Tentukan prioritas → Ambil keputusan. Raih minimal 70% untuk membuka level berikutnya.</p><div className="mt-5 flex items-center gap-3 rounded-lg bg-sunny-soft p-4"><Trophy className="text-accent-foreground"/><div><b>{totalPoints} poin petualangan</b><p className="text-xs">Nilai menunjukkan kemampuanmu, bukan banyaknya uang yang kamu miliki.</p></div></div></div><div className="mt-6 grid gap-4 lg:grid-cols-3">{LEVEL_INFO.map((info)=>{const status=statuses.find((item)=>item.level===info.level);const open=unlocked(info.level);return <article key={info.level} className={`rounded-lg border bg-card p-5 ${open?"":"opacity-65"}`}><div className="flex justify-between"><span className="text-4xl">{info.emoji}</span>{open?<CheckCircle2 className={status?.best?.passed?"text-mint":"text-muted-foreground"}/>:<LockKeyhole className="text-muted-foreground"/>}</div><p className="mt-4 text-xs font-black text-primary">LEVEL {info.level}</p><h2 className="text-xl">{info.title}</h2><p className="mt-2 text-sm text-muted-foreground">{info.action}</p>{status?.best?<div className="mt-4 rounded-md bg-muted p-3 text-sm"><b>Nilai terbaik {status.best.total_score}%</b><p>{status.attempts} kali mencoba • {status.best.passed?"Lulus":"Perlu latihan"}</p></div>:<div className="mt-4 rounded-md bg-muted p-3 text-sm">10 soal • Belum dicoba</div>}<Button className="mt-5 w-full" variant={open?"default":"outline"} disabled={!open||busy} onClick={()=>void start(info.level)}>{open?(status?"Coba Lagi":"Mulai Level"):"Masih Terkunci"}</Button></article>})}</div><div className="mt-6 text-center"><Link to="/materi" className="text-sm font-bold text-primary">Pelajari kembali materi petualangan</Link></div></section></Gate>}
+function QuizHeader({level,index}:{level:number;index:number}){return <div><p className="font-bold text-primary">LEVEL {level} • {LEVEL_INFO[level-1]?.title}</p><h1 className="text-3xl">Tantangan {index+1}</h1><p className="text-muted-foreground">Gunakan angka dahulu, lalu pikirkan keputusan yang paling bijak.</p></div>}
+function KindTag({kind}:{kind:QuizKind}){const map={literacy:["💰","Literasi Keuangan"],numeracy:["🔢","Numerasi Keuangan"],integration:["🌟","Literasi + Numerasi"]};return <span className="rounded-md bg-sky-soft px-3 py-1 text-xs font-bold">{map[kind][0]} {map[kind][1]}</span>}
+function ResultView({result,onRetry,onHome}:{result:QuizResult;onRetry:()=>void;onHome:()=>void}){const indicators=[["💰","Literasi Keuangan",result.literacyScore],["🔢","Numerasi Keuangan",result.numeracyScore],["🌟","Kemampuan Terpadu",result.integrationScore]] as const;return <section className="mx-auto max-w-3xl"><div className="rounded-lg border bg-card p-6 text-center sm:p-8"><span className="text-6xl">{result.passed?"🏆":"🌱"}</span><p className="mt-4 font-bold text-primary">HASIL PETUALANGANMU</p><h1 className="mt-1 text-3xl">{result.passed?"Level Berhasil!":"Terus Berlatih, Ya!"}</h1><p className="mt-2">Nilai Level {result.level}: <b>{result.totalScore}%</b> • +{result.points} poin</p><div className="mt-6 grid gap-3 sm:grid-cols-3">{indicators.map(([icon,label,value])=><div key={label} className="rounded-lg bg-muted p-4"><span className="text-2xl">{icon}</span><p className="mt-2 text-xs font-bold">{label}</p><p className="font-display text-2xl font-black">{value}%</p></div>)}</div><div className="mt-6 rounded-lg bg-mint-soft p-4 text-left"><h2 className="text-lg">{result.passed?"⭐ Sahabat Cerdas Keuangan":"💡 Rekomendasi Latihan"}</h2><p className="mt-1 text-sm">{result.passed?"Pertahankan kemampuanmu menghitung uang dan menentukan prioritas!":result.practiceAreas.length?`Yuk berlatih lagi: ${result.practiceAreas.join(", ")}.`:"Yuk baca kembali materi dan coba perlahan."}</p></div><div className="mt-6 flex flex-wrap justify-center gap-3"><Button variant="outline" onClick={onRetry}><RotateCcw/>Coba Lagi</Button><Button onClick={onHome}><BarChart3/>Pilih Level</Button></div></div></section>}
