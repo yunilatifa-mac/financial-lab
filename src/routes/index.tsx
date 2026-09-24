@@ -105,7 +105,9 @@ function Landing() {
           <p className="mt-2 font-display text-xl text-primary sm:text-2xl">Your Money. Your Choice. Your Future. 🚀💰</p>
           <p className="mt-3 text-lg font-bold">“Kenali uangmu. Atur dengan cerdas. Kejar mimpimu!”</p>
           <p className="mt-2 max-w-xl text-muted-foreground">
-            Belajar, bermain, dan berlatih membuat smart choices untuk mengelola uang dan meraih impianmu!
+            Yuk, belajar mengatur uang saku, membedakan kebutuhan dan keinginan, menghitung dengan cerdas,
+            menabung untuk impian, berbelanja dengan bijak, menjaga keamanan uang, dan berani mengambil
+            keputusan.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             {TOMBOL.map((t) => (
