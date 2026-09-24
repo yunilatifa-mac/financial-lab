@@ -15,7 +15,7 @@ import { setLms } from "@/lib/lms-store";
 
 export const Route = createFileRoute("/_authenticated/admin/kelas")({
   head: () => ({ meta: [
-    { title: "Dampak Pembelajaran — Mode Guru" },
+    { title: "Kelas Langsung — Dashboard Guru" },
     { name: "description", content: "Kontrol kelas langsung, pantau jawaban, dan bandingkan perkembangan kompetensi siswa." },
     { property: "og:title", content: "Dampak Pembelajaran — Mode Guru" },
     { property: "og:description", content: "Pantau perkembangan kompetensi finansial siswa tanpa ranking uang." },

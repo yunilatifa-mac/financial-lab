@@ -13,7 +13,7 @@ const NAV = [
   { to: "/news", label: "News", emoji: "📰" },
   { to: "/kelas", label: "Kelas Langsung", emoji: "🏫" },
   { to: "/evaluasi", label: "Evaluasi", emoji: "📊" },
-  { to: "/guru", label: "Mode Guru", emoji: "👩‍🏫" },
+  { to: "/admin/login", label: "Mode Guru", emoji: "👩‍🏫" },
 ] as const;
 
 const BOTTOM = [
