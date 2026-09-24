@@ -65,7 +65,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
               className="menu-raised shrink-0 px-3 py-1.5 text-sm font-bold text-muted-foreground"
-              activeProps={{ className: "menu-raised-active text-primary" }}
+              activeProps={{ className: "menu-raised-active text-primary-foreground" }}
             >
               {n.emoji} {n.label}
             </Link>
@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
               className="menu-raised flex min-w-0 flex-col items-center gap-0.5 px-1 py-1.5 text-[10px] font-bold text-muted-foreground"
-              activeProps={{ className: "menu-raised-active text-primary" }}
+              activeProps={{ className: "menu-raised-active text-primary-foreground" }}
             >
               <span className="text-base">{n.emoji}</span>
               <span className="max-w-full truncate">{n.label}</span>
