@@ -36,6 +36,17 @@ export type RencanaKeuangan = {
   tanggal: string;
 };
 
+export type ProyekKeuangan = {
+  kebutuhan: number;
+  tabungan: number;
+  berbagi: number;
+  keinginan: number;
+  alasan: string;
+  tujuan: string;
+  komitmen: string;
+  tanggal: string;
+};
+
 export type LmsState = {
   masuk: boolean;
   nama: string;
@@ -50,6 +61,9 @@ export type LmsState = {
   rencana: RencanaKeuangan[];
   badge: string[];
   tantangan: number[];
+  babSelesai: string[];
+  refleksiBab: Record<string, string>;
+  proyekAkhir: ProyekKeuangan | null;
   liveSession: { teacherToken?: string; studentToken?: string; participantId?: string; code?: string } | null;
 };
 
@@ -69,6 +83,9 @@ const initial: LmsState = {
   rencana: [],
   badge: [],
   tantangan: [],
+  babSelesai: [],
+  refleksiBab: {},
+  proyekAkhir: null,
   liveSession: null,
 };
 

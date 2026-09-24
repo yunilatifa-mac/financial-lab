@@ -292,6 +292,60 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_attempts: {
+        Row: {
+          answers: Json
+          attempt_number: number
+          completed_at: string
+          created_at: string
+          id: string
+          integration_score: number
+          level: number
+          literacy_score: number
+          numeracy_score: number
+          passed: boolean
+          points: number
+          practice_areas: string[]
+          total_score: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          answers?: Json
+          attempt_number: number
+          completed_at?: string
+          created_at?: string
+          id?: string
+          integration_score?: number
+          level: number
+          literacy_score?: number
+          numeracy_score?: number
+          passed?: boolean
+          points?: number
+          practice_areas?: string[]
+          total_score?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: Json
+          attempt_number?: number
+          completed_at?: string
+          created_at?: string
+          id?: string
+          integration_score?: number
+          level?: number
+          literacy_score?: number
+          numeracy_score?: number
+          passed?: boolean
+          points?: number
+          practice_areas?: string[]
+          total_score?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       student_activity_logs: {
         Row: {
           activity_label: string

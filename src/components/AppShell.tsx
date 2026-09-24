@@ -14,7 +14,7 @@ const NAV = [
   { to: "/portofolio", label: "Portofolioku", emoji: "📁" },
   { to: "/news", label: "News", emoji: "📰" },
   { to: "/kelas", label: "Kelas Langsung", emoji: "🏫" },
-  { to: "/evaluasi", label: "Evaluasi", emoji: "📊" },
+  { to: "/evaluasi", label: "Kuis Berjenjang", emoji: "🏆" },
   { to: "/admin/login", label: "Mode Guru", emoji: "👩‍🏫" },
 ] as const;
 
