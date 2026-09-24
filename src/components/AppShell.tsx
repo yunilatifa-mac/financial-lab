@@ -1,7 +1,9 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { levelDari, rupiah, useLms } from "@/lib/lms-store";
+import { levelDari, rupiah, useLms, keluar } from "@/lib/lms-store";
 import maskot from "@/assets/maskot-koin.png";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 
 const NAV = [
   { to: "/dashboard", label: "Beranda", emoji: "🏠" },
@@ -27,6 +29,7 @@ const BOTTOM = [
 export function AppShell({ children }: { children: ReactNode }) {
   const lms = useLms();
   const level = levelDari(lms.xp);
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-gradient-hero pb-24 md:pb-10">
@@ -50,6 +53,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="hidden rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-secondary-foreground sm:inline">
               {level.emoji} {level.nama}
             </span>
+            {lms.masuk && <Button size="sm" variant="outline" onClick={async () => { await supabase.auth.signOut(); keluar(); await navigate({ to: "/masuk", replace: true }); }}>Keluar</Button>}
           </div>
         </div>
         <nav className="mx-auto hidden max-w-6xl gap-1 overflow-x-auto px-4 pb-2 md:flex">
