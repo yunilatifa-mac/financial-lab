@@ -141,6 +141,7 @@ function NewsPage() {
   const filtered = category === "Semua" ? NEWS : NEWS.filter((item) => item.category === category);
   const completed = progress.readIds.length + progress.learnedIds.length + progress.relatedOpenedIds.length + (progress.numeracyDone ? 1 : 0) + Math.min(progress.reflections.length, 1);
   const totalActivities = 11;
+  const weekly = NEWS[0];
 
   const rewardOnce = (key: "readIds" | "learnedIds" | "relatedOpenedIds", id: string, xp: number) => {
     if (progress[key].includes(id)) return;
@@ -170,6 +171,8 @@ function NewsPage() {
     setLms({ newsProgress: { ...progress, numeracyDone: true } });
     tambahXp(10);
   };
+
+  if (!weekly) return null;
 
   return (
     <div className="min-h-screen bg-gradient-hero">
@@ -208,17 +211,17 @@ function NewsPage() {
         <section className="mt-10">
           <p className="font-display text-sm font-extrabold text-primary">🌟 NEWS OF THE WEEK</p>
           <div className="mt-3 grid overflow-hidden rounded-lg border bg-card md:grid-cols-[minmax(280px,.8fr)_minmax(0,1.2fr)]">
-            <img src={NEWS[0].image} alt={NEWS[0].imageAlt} width={1024} height={768} className="h-full min-h-64 w-full object-cover" loading="lazy" />
+            <img src={weekly.image} alt={weekly.imageAlt} width={1024} height={768} className="h-full min-h-64 w-full object-cover" loading="lazy" />
             <div className="p-6 sm:p-8">
-              <span className="rounded-md bg-mint-soft px-3 py-1 text-xs font-extrabold text-secondary-foreground">🛡️ {NEWS[0].category}</span>
-              <h2 className="mt-4 text-2xl">{NEWS[0].title}</h2>
-              <p className="mt-2 text-sm font-bold">{NEWS[0].source} • {NEWS[0].date}</p>
-              <p className="mt-3 text-muted-foreground">{NEWS[0].summary}</p>
-              <div className="mt-4 rounded-md bg-sunny-soft p-4"><p className="font-bold">💡 Pelajaran minggu ini</p><p className="mt-1 text-sm">{NEWS[0].focus}</p></div>
+              <span className="rounded-md bg-mint-soft px-3 py-1 text-xs font-extrabold text-secondary-foreground">🛡️ {weekly.category}</span>
+              <h2 className="mt-4 text-2xl">{weekly.title}</h2>
+              <p className="mt-2 text-sm font-bold">{weekly.source} • {weekly.date}</p>
+              <p className="mt-3 text-muted-foreground">{weekly.summary}</p>
+              <div className="mt-4 rounded-md bg-sunny-soft p-4"><p className="font-bold">💡 Pelajaran minggu ini</p><p className="mt-1 text-sm">{weekly.focus}</p></div>
               <p className="mt-4 text-sm font-bold">Menurutmu, mengapa kita perlu berhenti dan berpikir sebelum memakai layanan keuangan?</p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Button asChild onClick={() => rewardOnce("readIds", NEWS[0].id, 5)}><a href={NEWS[0].url} target="_blank" rel="noreferrer"><ExternalLink /> Baca Sumber</a></Button>
-                <Button variant="secondary" onClick={() => { setOpenLesson(openLesson === NEWS[0].id ? null : NEWS[0].id); rewardOnce("learnedIds", NEWS[0].id, 0); }}><Lightbulb /> Pelajari</Button>
+                <Button asChild onClick={() => rewardOnce("readIds", weekly.id, 5)}><a href={weekly.url} target="_blank" rel="noreferrer"><ExternalLink /> Baca Sumber</a></Button>
+                <Button variant="secondary" onClick={() => { setOpenLesson(openLesson === weekly.id ? null : weekly.id); rewardOnce("learnedIds", weekly.id, 0); }}><Lightbulb /> Pelajari</Button>
               </div>
             </div>
           </div>
