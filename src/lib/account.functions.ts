@@ -139,4 +139,34 @@ export const reviewWithdrawal = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const deleteStudentAccount = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ userId: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { data: callerRole } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId).eq("role", "admin").maybeSingle();
+    if (!callerRole) throw new Error("Akses khusus admin.");
+    if (data.userId === context.userId) throw new Error("Akun admin tidak dapat dihapus dari daftar siswa.");
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: targetRoles, error: rolesError } = await supabaseAdmin.from("user_roles").select("role").eq("user_id", data.userId);
+    if (rolesError) throw new Error("Peran akun belum dapat diperiksa.");
+    if (targetRoles?.some((item) => item.role === "admin")) throw new Error("Akun admin tidak dapat dihapus.");
+    if (!targetRoles?.some((item) => item.role === "student")) throw new Error("Akun siswa tidak ditemukan.");
+
+    const deletions = await Promise.all([
+      supabaseAdmin.from("withdrawal_requests").delete().eq("user_id", data.userId),
+      supabaseAdmin.from("quiz_attempts").delete().eq("user_id", data.userId),
+      supabaseAdmin.from("financial_snapshots").delete().eq("user_id", data.userId),
+      supabaseAdmin.from("student_activity_logs").delete().eq("user_id", data.userId),
+      supabaseAdmin.from("profiles").delete().eq("user_id", data.userId),
+    ]);
+    if (deletions.some((result) => result.error)) throw new Error("Data siswa belum dapat dihapus sepenuhnya.");
+
+    const { error: roleDeleteError } = await supabaseAdmin.from("user_roles").delete().eq("user_id", data.userId);
+    if (roleDeleteError) throw new Error("Peran siswa belum dapat dihapus.");
+    const { error: accountError } = await supabaseAdmin.auth.admin.deleteUser(data.userId);
+    if (accountError) throw new Error("Akun masuk siswa belum dapat dihapus.");
+    return { ok: true };
+  });
+
 export { emailFor };
