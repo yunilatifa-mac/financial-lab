@@ -165,7 +165,10 @@ export const deleteStudentAccount = createServerFn({ method: "POST" })
     const { error: roleDeleteError } = await supabaseAdmin.from("user_roles").delete().eq("user_id", data.userId);
     if (roleDeleteError) throw new Error("Peran siswa belum dapat dihapus.");
     const { error: accountError } = await supabaseAdmin.auth.admin.deleteUser(data.userId);
-    if (accountError) throw new Error("Akun masuk siswa belum dapat dihapus.");
+    if (accountError) {
+      await supabaseAdmin.from("user_roles").insert({ user_id: data.userId, role: "student" });
+      throw new Error("Akun masuk siswa belum dapat dihapus.");
+    }
     return { ok: true };
   });
 
