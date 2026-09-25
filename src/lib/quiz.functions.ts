@@ -31,12 +31,12 @@ export const getQuizProgress = createServerFn({ method:"GET" }).middleware([requ
   return { levels:summarize((data ?? []) as Attempt[]), totalPoints:(data ?? []).reduce((sum,row) => sum+row.points,0) };
 });
 
-export const getQuizQuestions = createServerFn({ method:"POST" }).middleware([requireSupabaseAuth]).validator((input:unknown)=>levelSchema.parse(input)).handler(async ({ data, context }) => {
+export const getQuizQuestions = createServerFn({ method:"POST" }).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>levelSchema.parse(input)).handler(async ({ data, context }) => {
   await assertUnlocked(context.supabase,context.userId,data.level);
   return questionsFor(data.level).map(({correct,explanation,...question})=>question);
 });
 
-export const submitQuizAttempt = createServerFn({ method:"POST" }).middleware([requireSupabaseAuth]).validator((input:unknown)=>submitSchema.parse(input)).handler(async ({ data, context }) => {
+export const submitQuizAttempt = createServerFn({ method:"POST" }).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>submitSchema.parse(input)).handler(async ({ data, context }) => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   await assertUnlocked(supabaseAdmin,context.userId,data.level);
   const questions=questionsFor(data.level);
