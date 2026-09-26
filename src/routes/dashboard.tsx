@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Gate } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { levelDari, rupiah, setLms, useLms } from "@/lib/lms-store";
-import { syncStudentFinance } from "@/lib/account-client";
+import { getSavingsHistory, syncStudentFinance, type SavingsHistory } from "@/lib/account-client";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ meta: [
@@ -23,7 +23,47 @@ function Dashboard() {
   const level = levelDari(lms.xp);
   const [jumlah, setJumlah] = useState("");
   const [mode, setMode] = useState<"isi" | "ambil">("isi");
+  const [saving, setSaving] = useState(false);
+  const [savingsHistory, setSavingsHistory] = useState<SavingsHistory>({ entries: [], total: 0 });
   const progress = lms.mimpi ? Math.min(100, Math.round((lms.mimpi.tabungan / lms.mimpi.harga) * 100)) : 0;
+
+  useEffect(() => {
+    let active = true;
+    void getSavingsHistory().then((history) => {
+      if (active) setSavingsHistory(history);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function saveBalance() {
+    const amount = Math.max(0, Number(jumlah) || 0);
+    if (!amount || saving) return;
+    if (mode === "ambil" && amount > lms.saldo) {
+      toast.error("Saldo celenganmu belum cukup.");
+      return;
+    }
+    const next = mode === "isi" ? lms.saldo + amount : lms.saldo - amount;
+    setSaving(true);
+    setLms({ saldo: next });
+    const saved = await syncStudentFinance({
+      balance: next,
+      period: lms.periode,
+      dreamTarget: lms.mimpi?.nama ?? null,
+      depositAmount: mode === "isi" ? amount : undefined,
+    });
+    if (saved) {
+      setSavingsHistory((current) => ({
+        total: current.total + 1,
+        entries: [saved, ...current.entries].slice(0, 5),
+      }));
+    }
+    setSaving(false);
+    setJumlah("");
+    toast.success(mode === "isi" ? "Keren! Setoranmu sudah masuk checklist." : "Sebelum mengambil uang, pikirkan: kebutuhan atau keinginan?");
+  }
+
   return <Gate>
     <section className="grid gap-6">
       <div className="dashboard-panel grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-sunny-soft p-5 sm:p-6">
@@ -36,7 +76,19 @@ function Dashboard() {
           <p className="text-sm font-extrabold text-secondary-foreground">💰 SALDO CELENGAN</p><p className="mt-2 font-display text-4xl font-black">{rupiah(lms.saldo)}</p>
           <p className="mt-1 text-sm font-bold text-foreground/70">Uang saku {rupiah(lms.uangSaku)} / {lms.periode}</p>
           <div className="mt-5 flex gap-2">{(["isi","ambil"] as const).map(x => <Button key={x} type="button" onClick={() => setMode(x)} className={`dashboard-control h-auto flex-1 px-3 py-3 font-extrabold text-foreground ${mode===x ? x==="isi" ? "bg-mint hover:bg-mint" : "bg-peach hover:bg-peach" : "bg-card hover:bg-card"}`}>{x==="isi" ? "🟢 Isi Celengan" : "🔵 Ambil Uang"}</Button>)}</div>
-          <div className="mt-4 flex gap-3"><input aria-label="Jumlah rupiah" type="number" min="1" max="10000000" value={jumlah} onChange={e=>setJumlah(e.target.value)} placeholder="Jumlah rupiah" className="min-w-0 flex-1 rounded-xl border-2 border-panel-border bg-card px-4 py-3 font-bold shadow-[inset_0_2px_0_var(--color-border)] outline-none focus:ring-4 focus:ring-sky-soft"/><Button type="button" onClick={()=>{const n=Math.max(0,Number(jumlah)||0); if(!n)return; if(mode==="ambil"&&n>lms.saldo){toast.error("Saldo celenganmu belum cukup.");return;} const next=mode==="isi"?lms.saldo+n:lms.saldo-n; setLms({saldo:next}); void syncStudentFinance({ balance: next, period: lms.periode, dreamTarget: lms.mimpi?.nama ?? null }); setJumlah(""); toast.success(mode==="isi"?"Keren! Kamu sedang belajar mengelola uang.":"Sebelum mengambil uang, pikirkan: kebutuhan atau keinginan?");}} className="dashboard-control h-auto bg-primary px-4 font-bold text-primary-foreground hover:bg-primary">Simpan</Button></div>
+          <div className="mt-4 flex gap-3"><input aria-label="Jumlah rupiah" type="number" min="1" max="10000000" value={jumlah} onChange={e=>setJumlah(e.target.value)} placeholder="Jumlah rupiah" className="min-w-0 flex-1 rounded-xl border-2 border-panel-border bg-card px-4 py-3 font-bold shadow-[inset_0_2px_0_var(--color-border)] outline-none focus:ring-4 focus:ring-sky-soft"/><Button type="button" disabled={saving} onClick={saveBalance} className="dashboard-control h-auto bg-primary px-4 font-bold text-primary-foreground hover:bg-primary">{saving ? "Menyimpan…" : "Simpan"}</Button></div>
+          <div className="mt-5 border-t-2 border-panel-border/20 pt-4">
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-display font-extrabold">✅ Checklist Menabung</p>
+              <span className="rounded-full border-2 border-panel-border bg-card px-3 py-1 text-xs font-black">{savingsHistory.total} kali</span>
+            </div>
+            {savingsHistory.entries.length > 0 ? <ul className="mt-3 grid gap-2">
+              {savingsHistory.entries.map((entry) => <li key={entry.id} className="flex items-center justify-between gap-3 rounded-lg border-2 border-panel-border/20 bg-card px-3 py-2 text-sm">
+                <span className="min-w-0 font-bold">✓ Menabung {rupiah(entry.amount)}</span>
+                <time className="shrink-0 text-xs font-bold text-foreground/60" dateTime={entry.createdAt}>{new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(entry.createdAt))}</time>
+              </li>)}
+            </ul> : <p className="mt-3 text-sm font-bold text-foreground/65">Setoran pertamamu akan muncul di sini.</p>}
+          </div>
         </article>
         <article className="dashboard-panel bg-blossom-soft p-6"><p className="text-sm font-extrabold text-foreground">🎯 MIMPI SAYA</p>{lms.mimpi ? <><h2 className="mt-2 text-2xl">{lms.mimpi.emoji} {lms.mimpi.nama}</h2><p className="text-sm font-bold text-foreground/70">{rupiah(lms.mimpi.tabungan)} dari {rupiah(lms.mimpi.harga)}</p><div className="mt-4 h-5 overflow-hidden rounded-full border-2 border-panel-border bg-card"><div className="h-full bg-mint" style={{width:`${progress}%`}}/></div><div className="mt-2 flex justify-between gap-3 text-sm font-bold"><span>{progress}% tercapai</span><span className="text-right">Kurang {rupiah(Math.max(0,lms.mimpi.harga-lms.mimpi.tabungan))}</span></div></> : <><div className="mt-3 text-5xl">🚲</div><h2 className="mt-2 text-xl">Impianmu menunggu!</h2><p className="text-sm font-bold text-foreground/70">Tetapkan target dan lihat langkah kecilmu menjadi besar.</p></>}<Link to="/rencana" className="dashboard-control mt-5 inline-block bg-card px-4 py-2 font-bold">Atur impian →</Link></article>
       </div>
