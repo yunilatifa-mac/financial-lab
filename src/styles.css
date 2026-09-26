@@ -203,6 +203,53 @@
   box-shadow: var(--shadow-panel-sm);
 }
 
+@utility menu-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--color-border);
+  border-bottom-width: 3px;
+  border-radius: 999px;
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  &:hover {
+    transform: translateY(-2px);
+    background-color: var(--nav-soft, var(--color-sky-soft));
+    border-color: var(--nav-color, var(--color-sky));
+    color: var(--color-foreground);
+  }
+  &:active { transform: translateY(1px); }
+  &.menu-raised-active {
+    background-color: var(--nav-color, var(--color-primary));
+    border-color: var(--color-panel-border);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@utility nav-icon {
+  display: grid;
+  height: 1.5rem;
+  width: 1.5rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 0.6rem;
+  background-color: var(--nav-soft, var(--color-sky-soft));
+  color: var(--nav-color, var(--color-primary));
+  & svg { height: 0.9rem; width: 0.9rem; stroke-width: 2.5; }
+  .menu-raised-active & { background-color: var(--color-card); color: var(--nav-color, var(--color-primary)); }
+}
+
+.nav-sky { --nav-color: var(--color-sky); --nav-soft: var(--color-sky-soft); }
+.nav-mint { --nav-color: var(--color-mint); --nav-soft: var(--color-mint-soft); }
+.nav-sunny { --nav-color: var(--color-sunny); --nav-soft: var(--color-sunny-soft); }
+.nav-blossom { --nav-color: var(--color-blossom); --nav-soft: var(--color-blossom-soft); }
+
+@utility owner-profile {
+  box-shadow: var(--shadow-panel);
+  border-color: var(--color-panel-border);
+}
+
 @utility dashboard-panel {
   border: 2px solid var(--color-panel-border);
   border-radius: var(--radius-xl);
@@ -311,6 +358,7 @@
   .coin-bob,
   .press,
   .menu-raised,
+  .menu-pill,
   .dashboard-control,
   .footer-link {
     transition: none;
