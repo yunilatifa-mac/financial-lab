@@ -47,12 +47,13 @@ function Dashboard() {
     const next = mode === "isi" ? lms.saldo + amount : lms.saldo - amount;
     setSaving(true);
     setLms({ saldo: next });
-    const saved = await syncStudentFinance({
+    const financeInput = {
       balance: next,
       period: lms.periode,
       dreamTarget: lms.mimpi?.nama ?? null,
-      depositAmount: mode === "isi" ? amount : undefined,
-    });
+      ...(mode === "isi" ? { depositAmount: amount } : {}),
+    };
+    const saved = await syncStudentFinance(financeInput);
     if (saved) {
       setSavingsHistory((current) => ({
         total: current.total + 1,

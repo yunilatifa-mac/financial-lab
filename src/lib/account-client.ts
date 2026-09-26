@@ -35,8 +35,8 @@ export async function getSavingsHistory(): Promise<SavingsHistory> {
   const entries = (rows ?? []).flatMap((row) => {
     const metadata = row.metadata;
     if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) return [];
-    const amount = metadata.amount;
-    const balance = metadata.balance;
+    const amount = metadata["amount"];
+    const balance = metadata["balance"];
     if (typeof amount !== "number" || typeof balance !== "number") return [];
     return [{ id: row.id, amount, balance, createdAt: row.created_at }];
   });
