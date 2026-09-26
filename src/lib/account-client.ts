@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 
 export type SavingsEntry = {
   id: string;
@@ -12,13 +13,38 @@ export type SavingsHistory = {
   total: number;
 };
 
-export async function recordStudentActivity(activityType: string, activityLabel: string) {
+export async function recordStudentActivity(activityType: string, activityLabel: string, metadata: Record<string, Json | undefined> = {}) {
   const { data } = await supabase.auth.getUser();
   if (!data.user) return;
   await Promise.all([
-    supabase.from("student_activity_logs").insert({ user_id: data.user.id, activity_type: activityType.slice(0, 50), activity_label: activityLabel.slice(0, 120) }),
+    supabase.from("student_activity_logs").insert({ user_id: data.user.id, activity_type: activityType.slice(0, 50), activity_label: activityLabel.slice(0, 120), metadata }),
     supabase.from("profiles").update({ last_active_at: new Date().toISOString() }).eq("user_id", data.user.id),
   ]);
+}
+
+export async function syncStudentChapterProgress(chapterSlugs: string[]) {
+  const uniqueSlugs = [...new Set(chapterSlugs)].slice(0, 11);
+  if (!uniqueSlugs.length) return;
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return;
+  const { data: rows } = await supabase
+    .from("student_activity_logs")
+    .select("metadata")
+    .eq("user_id", data.user.id)
+    .eq("activity_type", "chapter_completed");
+  const recorded = new Set((rows ?? []).flatMap((row) => {
+    const metadata = row.metadata;
+    if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) return [];
+    return typeof metadata["chapterSlug"] === "string" ? [metadata["chapterSlug"]] : [];
+  }));
+  const missing = uniqueSlugs.filter((slug) => !recorded.has(slug));
+  if (!missing.length) return;
+  await supabase.from("student_activity_logs").insert(missing.map((slug) => ({
+    user_id: data.user.id,
+    activity_type: "chapter_completed",
+    activity_label: `Menyelesaikan materi: ${slug}`,
+    metadata: { chapterSlug: slug },
+  })));
 }
 
 export async function getSavingsHistory(): Promise<SavingsHistory> {

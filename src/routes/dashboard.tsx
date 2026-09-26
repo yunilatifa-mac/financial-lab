@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Gate } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { levelDari, rupiah, setLms, useLms } from "@/lib/lms-store";
-import { getSavingsHistory, syncStudentFinance, type SavingsHistory } from "@/lib/account-client";
+import { getSavingsHistory, recordStudentActivity, syncStudentFinance, type SavingsHistory } from "@/lib/account-client";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ meta: [
@@ -29,6 +29,7 @@ function Dashboard() {
 
   useEffect(() => {
     let active = true;
+    void recordStudentActivity("lab_opened", "Membuka Lab Saya");
     void getSavingsHistory().then((history) => {
       if (active) setSavingsHistory(history);
     });

@@ -118,7 +118,7 @@ export const getAdminDashboard = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [profiles, logs, snapshots, withdrawals, quizAttempts] = await Promise.all([
       supabaseAdmin.from("profiles").select("user_id,username,display_name,class_name,allowance_amount,allowance_period,dream_target,savings_balance,last_active_at,created_at").neq("user_id", context.userId).order("created_at", { ascending: false }),
-      supabaseAdmin.from("student_activity_logs").select("id,user_id,activity_type,activity_label,created_at").order("created_at", { ascending: false }).limit(100),
+      supabaseAdmin.from("student_activity_logs").select("id,user_id,activity_type,activity_label,metadata,created_at").order("created_at", { ascending: false }).limit(1000),
       supabaseAdmin.from("financial_snapshots").select("user_id,balance,period,recorded_at").order("recorded_at", { ascending: true }).limit(500),
       supabaseAdmin.from("withdrawal_requests").select("id,user_id,amount,reason,status,created_at").order("created_at", { ascending: false }),
       supabaseAdmin.from("quiz_attempts").select("id,user_id,level,attempt_number,literacy_score,numeracy_score,integration_score,total_score,passed,practice_areas,points,completed_at").order("completed_at", { ascending: false }).limit(1000),
