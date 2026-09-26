@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, GraduationCap, Home, Newspaper, Target, UserPlus } from "lucide-react";
 import hero from "@/assets/hero-finansial.jpg";
 import maskot from "@/assets/maskot-koin.png";
+import ownerPhoto from "@/assets/yuni-latifa.jpg.asset.json";
 import { Footer } from "@/components/AppShell";
 import { TAHAP } from "@/lib/misi-data";
 
@@ -64,10 +65,10 @@ function Landing() {
                 key={to}
                 to={to}
                 activeOptions={{ exact: to === "/" }}
-                className="menu-raised inline-flex items-center gap-2 px-3 py-2 text-sm font-bold text-muted-foreground"
+                className="menu-pill nav-sky inline-flex items-center gap-2 px-3 py-2 text-sm font-bold text-muted-foreground"
                 activeProps={{ className: "menu-raised-active text-primary-foreground" }}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <span className="nav-icon"><Icon aria-hidden="true" /></span>
                 {label}
               </Link>
             ))}
@@ -84,10 +85,10 @@ function Landing() {
               key={to}
               to={to}
               activeOptions={{ exact: to === "/" }}
-              className="menu-raised flex min-w-0 flex-col items-center gap-1 px-1 py-1.5 text-[10px] font-bold text-muted-foreground"
+              className="menu-pill nav-sky flex min-w-0 flex-col items-center gap-1 px-1 py-1.5 text-[10px] font-bold text-muted-foreground"
               activeProps={{ className: "menu-raised-active text-primary-foreground" }}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="nav-icon"><Icon aria-hidden="true" /></span>
               <span className="truncate">{label}</span>
             </Link>
           ))}
@@ -177,6 +178,21 @@ function Landing() {
               Cerdas Finansial Sejak Dini mengubah LMS dari sekadar tempat belajar menjadi laboratorium
               pengambilan keputusan finansial.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-4 pb-12" aria-labelledby="owner-title">
+        <div className="owner-profile grid overflow-hidden rounded-3xl border bg-card sm:grid-cols-[220px_minmax(0,1fr)]">
+          <div className="aspect-[4/5] overflow-hidden bg-blossom-soft sm:aspect-auto">
+            <img src={ownerPhoto.url} alt="Yuni Latifa, pemilik FINANCIAL LAB — LENTERA" width={768} height={1024} className="h-full w-full object-cover object-top" loading="lazy" />
+          </div>
+          <div className="flex flex-col justify-center p-6 sm:p-8">
+            <span className="w-fit rounded-full bg-sky-soft px-3 py-1 text-xs font-black text-primary">OWNER &amp; PENDIDIK</span>
+            <h2 id="owner-title" className="mt-3 text-2xl sm:text-3xl">YUNI LATIFA</h2>
+            <p className="mt-1 font-bold text-primary">Penggagas FINANCIAL LAB — LENTERA</p>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">Mendampingi siswa belajar literasi dan numerasi finansial melalui pengalaman yang aman, menyenangkan, dan dekat dengan kehidupan sehari-hari.</p>
+            <p className="mt-4 font-display text-sm font-extrabold">SD Negeri 1 Ambalresmi</p>
           </div>
         </div>
       </section>

@@ -4,28 +4,28 @@ import { levelDari, rupiah, useLms, keluar } from "@/lib/lms-store";
 import maskot from "@/assets/maskot-koin.png";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { BookOpen, GraduationCap, House, Music2, Newspaper, ShieldCheck, Sparkles } from "lucide-react";
+import { BookOpen, Calculator, ClipboardCheck, FlaskConical, FolderHeart, GraduationCap, House, Landmark, Music2, Newspaper, NotebookPen, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 
 const NAV = [
-  { to: "/", label: "Home", emoji: "🏠" },
-  { to: "/news", label: "NEWS", emoji: "📰" },
-  { to: "/materi", label: "Materi", emoji: "📚" },
-  { to: "/misi", label: "Misi Finansial", emoji: "🎯" },
-  { to: "/dashboard", label: "Lab Saya", emoji: "🧪" },
-  { to: "/kalkulator", label: "Kalkulator", emoji: "🧮" },
-  { to: "/rencana", label: "Rencanaku", emoji: "📝" },
-  { to: "/portofolio", label: "Portofolioku", emoji: "📁" },
-  { to: "/kelas", label: "Kelas Langsung", emoji: "🏫" },
-  { to: "/evaluasi", label: "Kuis Berjenjang", emoji: "🏆" },
-  { to: "/admin/login", label: "Mode Guru", emoji: "👩‍🏫" },
+  { to: "/", label: "Home", icon: House, accent: "nav-sky" },
+  { to: "/news", label: "NEWS", icon: Newspaper, accent: "nav-blossom" },
+  { to: "/materi", label: "Materi", icon: BookOpen, accent: "nav-sunny" },
+  { to: "/misi", label: "Misi Finansial", icon: Target, accent: "nav-mint" },
+  { to: "/dashboard", label: "Lab Saya", icon: FlaskConical, accent: "nav-sky" },
+  { to: "/kalkulator", label: "Kalkulator", icon: Calculator, accent: "nav-sunny" },
+  { to: "/rencana", label: "Rencanaku", icon: NotebookPen, accent: "nav-mint" },
+  { to: "/portofolio", label: "Portofolioku", icon: FolderHeart, accent: "nav-blossom" },
+  { to: "/kelas", label: "Kelas Langsung", icon: Landmark, accent: "nav-sky" },
+  { to: "/evaluasi", label: "Kuis Berjenjang", icon: Trophy, accent: "nav-sunny" },
+  { to: "/admin/login", label: "Mode Guru", icon: GraduationCap, accent: "nav-mint" },
 ] as const;
 
 const BOTTOM = [
-  { to: "/", label: "Home", emoji: "🏠" },
-  { to: "/news", label: "NEWS", emoji: "📰" },
-  { to: "/materi", label: "Materi", emoji: "📚" },
-  { to: "/misi", label: "Misi", emoji: "🎯" },
-  { to: "/dashboard", label: "Lab Saya", emoji: "🧪" },
+  { to: "/", label: "Home", icon: House, accent: "nav-sky" },
+  { to: "/news", label: "NEWS", icon: Newspaper, accent: "nav-blossom" },
+  { to: "/materi", label: "Materi", icon: BookOpen, accent: "nav-sunny" },
+  { to: "/misi", label: "Misi", icon: Target, accent: "nav-mint" },
+  { to: "/dashboard", label: "Lab Saya", icon: FlaskConical, accent: "nav-sky" },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -59,17 +59,17 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
         <nav className="mx-auto hidden max-w-6xl gap-2 overflow-x-auto px-4 pb-3 pt-1 md:flex" aria-label="Menu fitur">
-          {NAV.map((n) => (
+          {NAV.map((n) => { const Icon=n.icon; return (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="menu-raised shrink-0 px-3 py-1.5 text-sm font-bold text-muted-foreground"
+              className={`menu-pill ${n.accent} shrink-0 px-3 py-2 text-sm font-bold text-muted-foreground`}
               activeProps={{ className: "menu-raised-active text-primary-foreground" }}
             >
-              {n.emoji} {n.label}
+              <span className="nav-icon"><Icon aria-hidden="true" /></span>{n.label}
             </Link>
-          ))}
+          )})}
         </nav>
       </header>
 
@@ -77,18 +77,18 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <nav className="fixed bottom-0 left-0 right-0 z-30 bg-background/95 px-2 pb-2 pt-2 shadow-pop backdrop-blur md:hidden" aria-label="Menu fitur ponsel">
         <div className="grid grid-cols-5 gap-1.5">
-          {BOTTOM.map((n) => (
+          {BOTTOM.map((n) => { const Icon=n.icon; return (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="menu-raised flex min-w-0 flex-col items-center gap-0.5 px-1 py-1.5 text-[10px] font-bold text-muted-foreground"
+              className={`menu-pill ${n.accent} flex min-w-0 flex-col items-center gap-0.5 px-1 py-1.5 text-[10px] font-bold text-muted-foreground`}
               activeProps={{ className: "menu-raised-active text-primary-foreground" }}
             >
-              <span className="text-base">{n.emoji}</span>
+              <span className="nav-icon"><Icon aria-hidden="true" /></span>
               <span className="max-w-full truncate">{n.label}</span>
             </Link>
-          ))}
+          )})}
         </div>
       </nav>
     </div>
