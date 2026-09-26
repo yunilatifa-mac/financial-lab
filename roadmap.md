@@ -12,3 +12,4 @@
 - [x] Perkuat warna dan efek timbul dashboard siswa agar kontras serta selaras dengan menu
 - [x] Pertegas warna latar status aktif pada pill menu
 - [x] Tambahkan penghapusan permanen akun siswa dari Data Siswa super admin
+- [x] Tambahkan checklist dan hitungan setiap kali siswa menabung
