@@ -52,7 +52,12 @@ function Portfolio() {
       </div>
       {incompleteActivities.length > 0 ? <div className="mt-4 grid gap-3 sm:grid-cols-2">{incompleteActivities.map((activity) => <article key={activity.title} className="rounded-lg border bg-card p-4">
         <div className="flex gap-3"><span className="text-2xl" aria-hidden="true">{activity.icon}</span><div className="min-w-0"><h3 className="text-sm font-extrabold">{activity.title}</h3><p className="mt-1 text-sm text-muted-foreground">{activity.detail}</p></div></div>
-        <Button asChild size="sm" className="mt-3"><Link to={activity.to} params={activity.params}>Lanjutkan →</Link></Button>
+        <Button asChild size="sm" className="mt-3">
+          {activity.to === "/materi/$slug" ? <Link to="/materi/$slug" params={{ slug: activity.params?.slug ?? "tantangan-7-hari" }}>Lanjutkan →</Link>
+            : activity.to === "/misi/$slug" ? <Link to="/misi/$slug" params={{ slug: activity.params?.slug ?? "diskon-besar" }}>Lanjutkan →</Link>
+            : activity.to === "/rencana" ? <Link to="/rencana">Lanjutkan →</Link>
+            : <Link to="/news">Lanjutkan →</Link>}
+        </Button>
       </article>)}</div> : <div className="mt-4 rounded-lg border bg-mint-soft p-5 text-center"><p className="text-3xl">🎉</p><h3 className="mt-2">Semua aktivitas utama selesai!</h3><p className="mt-1 text-sm text-muted-foreground">Hebat! Terus praktikkan kebiasaan finansial baikmu.</p></div>}
     </section>
 
