@@ -13,3 +13,4 @@
 - [x] Pertegas warna latar status aktif pada pill menu
 - [x] Tambahkan penghapusan permanen akun siswa dari Data Siswa super admin
 - [x] Tambahkan checklist dan hitungan setiap kali siswa menabung
+- [x] Catat progres 11 bab dan aktivitas utama siswa di ruang guru serta super admin

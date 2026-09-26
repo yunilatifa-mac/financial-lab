@@ -1,12 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
 import { MISI, TAHAP } from "@/lib/misi-data";
 import { setLms, tambahXp, useLms } from "@/lib/lms-store";
 import { getFriendlyFeedback, type FriendlyFeedback } from "@/lib/feedback.functions";
 import { liveTokens } from "@/lib/live-client";
+import { recordStudentActivity } from "@/lib/account-client";
 
 export const Route=createFileRoute("/misi/$slug")({
   beforeLoad:({params})=>{if(!MISI.some(m=>m.slug===params.slug))throw notFound()},
@@ -21,9 +22,10 @@ function MisiAktif(){
   const askFeedback=useServerFn(getFriendlyFeedback);
   const [step,setStep]=useState(0);const [pemantik,setPemantik]=useState("");const [isu,setIsu]=useState("");const [kategori,setKategori]=useState<Record<number,string>>({});const [jawab,setJawab]=useState<Record<number,string>>({});const [cek,setCek]=useState(false);const [pilihan,setPilihan]=useState("");const [alasan,setAlasan]=useState("");const [klaim,setKlaim]=useState("");const [bukti,setBukti]=useState("");const [akibat,setAkibat]=useState("");const [tanggapan,setTanggapan]=useState("");const [aksi,setAksi]=useState("");const [refleksi,setRefleksi]=useState("");const [janji,setJanji]=useState("");const [mode70,setMode70]=useState(false);const [feedback,setFeedback]=useState<FriendlyFeedback|null>(null);const [feedbackBusy,setFeedbackBusy]=useState(false);
  const hitungBenar=useMemo(()=>m?m.tantangan.every((t,i)=>Number(jawab[i])===t.jawaban):false,[m,jawab]);
+ useEffect(()=>{if(m)void recordStudentActivity("mission_opened",`Mempelajari Misi Finansial: ${m.judul}`,{missionSlug:m.slug})},[m]);
  if(!m)return null;
  const canNext=[!!pemantik,!!isu,Object.keys(kategori).length===m.bukti.length&&m.bukti.every((b,i)=>kategori[i]===b.jenis),hitungBenar,!!klaim&&!!bukti,!!pilihan&&!!alasan,!!aksi,!!refleksi&&!!janji][step];
- const selesai=()=>{if(l.misiSelesai.includes(m.slug)){toast.success("Refleksimu diperbarui!");return}const p=m.pilihan.find(x=>x.kode===pilihan);setLms({misiSelesai:[...l.misiSelesai,m.slug],kartu:[{misi:m.judul,situasi:m.pertanyaanBesar,data:m.data.map(x=>`${x.kondisi}: ${x.nilai}`).join("; "),hitungan:m.tantangan.map((x,i)=>`${x.soal} ${jawab[i]}`).join(" | "),pilihan:p?.teks??pilihan,alasan,bukti,akibat,lainKali:aksi,janji,refleksi,tanggal:new Date().toISOString()},...l.kartu]});tambahXp(80,"keputusan");if(m.slug==="gratis-atau-risiko")tambahXp(0,"antitipu");toast.success("Misi selesai! Kartu keputusan masuk ke portofoliomu.")};
+  const selesai=()=>{if(l.misiSelesai.includes(m.slug)){void recordStudentActivity("mission_reflection_updated",`Memperbarui refleksi Misi: ${m.judul}`,{missionSlug:m.slug});toast.success("Refleksimu diperbarui!");return}const p=m.pilihan.find(x=>x.kode===pilihan);setLms({misiSelesai:[...l.misiSelesai,m.slug],kartu:[{misi:m.judul,situasi:m.pertanyaanBesar,data:m.data.map(x=>`${x.kondisi}: ${x.nilai}`).join("; "),hitungan:m.tantangan.map((x,i)=>`${x.soal} ${jawab[i]}`).join(" | "),pilihan:p?.teks??pilihan,alasan,bukti,akibat,lainKali:aksi,janji,refleksi,tanggal:new Date().toISOString()},...l.kartu]});void recordStudentActivity("mission_completed",`Menyelesaikan Misi Finansial: ${m.judul}`,{missionSlug:m.slug});tambahXp(80,"keputusan");if(m.slug==="gratis-atau-risiko")tambahXp(0,"antitipu");toast.success("Misi selesai! Kartu keputusan masuk ke portofoliomu.")};
   const mintaFeedback=async(targetStep:number)=>{setFeedbackBusy(true);try{const result=await askFeedback({data:{argument:`Klaim: ${klaim}. Bukti: ${bukti}. Alasan dan akibat: ${akibat}.`,reflection:refleksi||"Refleksi belum ditulis pada tahap ini.",missionTitle:m.judul,dataContext:m.data.map(x=>`${x.kondisi}: ${x.nilai}`).join("; "),studentToken:liveTokens.getStudent()||undefined,step:targetStep}});setFeedback(result);toast.success("Umpan balik ramah anak sudah siap.")}catch(error){toast.error(error instanceof Error?error.message:"Umpan balik belum tersedia.")}finally{setFeedbackBusy(false)}};
   return <AppShell><section className="mx-auto max-w-4xl">
   <div className="surface-card overflow-hidden"><div className="bg-gradient-sky p-5 text-primary-foreground"><div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3"><div><p className="text-sm font-black">{m.nomor} • {m.emoji} FINANCIAL DECISION LAB</p><h1 className="mt-1 text-2xl sm:text-3xl">{m.judul}</h1><p className="mt-2 font-bold">💭 “{m.pertanyaanBesar}”</p></div>{m.slug==="diskon-besar"&&<button onClick={()=>setMode70(!mode70)} className="h-fit shrink-0 rounded-xl bg-card px-3 py-2 text-xs font-black text-foreground">{mode70?"⏸ Mode 70 menit":"▶️ Mode 70 menit"}</button>}</div>{mode70&&<p className="mt-3 rounded-xl bg-background/20 p-2 text-xs font-bold">0–5 Pemantik • 5–15 Isu • 15–30 Bukti • 30–42 Numerasi • 42–55 Argumen • 55–63 Keputusan • 63–70 Refleksi</p>}</div>
