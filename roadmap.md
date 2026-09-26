@@ -15,3 +15,4 @@
 - [x] Tambahkan checklist dan hitungan setiap kali siswa menabung
 - [x] Catat progres 11 bab dan aktivitas utama siswa di ruang guru serta super admin
 - [x] Tambahkan latihan wajib pada 11 bab, profil owner, dan menu playful pill
+- [x] Perbarui identitas sekolah di Home dan tampilkan aktivitas siswa yang belum selesai pada bagian lencana

@@ -98,7 +98,7 @@ function Landing() {
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 lg:grid-cols-2 lg:py-16">
         <div className="min-w-0 animate-gentle-rise">
           <span className="inline-block rounded-full bg-card px-4 py-1.5 text-xs font-extrabold shadow-soft">
-            🌟 Financial Decision Learning Lab • Siswa SD Kelas VI • SD Negeri 1 Ambalresmi
+            🌟 Financial Lab
           </span>
           <h1 className="mt-4 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl">
             CERDAS FINANSIAL SEJAK DINI
@@ -110,6 +110,10 @@ function Landing() {
             mengolah informasi, menghitung, mempertimbangkan pilihan, dan mengambil keputusan dalam mengelola
             uang secara bijak.
           </p>
+          <div className="mt-4 border-l-4 border-primary pl-4">
+            <p className="font-display text-sm font-extrabold">SD NEGERI 1 AMBALRESMI</p>
+            <p className="mt-0.5 text-sm font-semibold text-muted-foreground">Ambalresmi, Ambal, Kebumen</p>
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
             {TOMBOL.map((t) => (
               <Link
