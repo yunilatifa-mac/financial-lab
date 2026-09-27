@@ -3,6 +3,7 @@ import { BookOpen, GraduationCap, Home, Newspaper, Target, UserPlus } from "luci
 import hero from "@/assets/hero-finansial.jpg";
 import maskot from "@/assets/maskot-koin.png";
 import ownerPhoto from "@/assets/yuni-latifa.jpg.asset.json";
+import ownerProfile from "@/assets/yuni-latifa-profile.png.asset.json";
 import { Footer } from "@/components/AppShell";
 import { TAHAP } from "@/lib/misi-data";
 
@@ -51,7 +52,13 @@ function Landing() {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-xl">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3">
           <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label="FINANCIAL LAB — LENTERA, kembali ke beranda">
-            <img src={maskot} alt="" width={38} height={38} className="h-9 w-9 shrink-0" />
+            <img
+              src={ownerProfile.url}
+              alt="Yuni Latifa"
+              width={38}
+              height={38}
+              className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-primary/30"
+            />
             <span className="min-w-0">
               <span className="block truncate font-display text-sm font-extrabold sm:text-base">FINANCIAL LAB — LENTERA</span>
               <span className="hidden text-[11px] font-bold text-muted-foreground sm:block">Laboratorium Literasi &amp; Numerasi Finansial</span>
