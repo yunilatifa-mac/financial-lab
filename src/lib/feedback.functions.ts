@@ -39,7 +39,8 @@ export const getFriendlyFeedback = createServerFn({ method: "POST" })
       }
       return normalized;
     } catch (error) {
-      if (NoObjectGeneratedError.isInstance(error)) throw new Error("Umpan balik belum berhasil disusun. Jawabanmu tetap aman; silakan coba lagi.");
+      if (isPaymentRequired(error)) throw new Error("Umpan balik AI sedang dijeda karena kredit AI workspace habis. Jawabanmu tetap aman; minta guru atau pengelola mengisi kredit terlebih dahulu.");
+      if (NoObjectGeneratedError.isInstance(error) || hasMessage(error, "No output generated")) throw new Error("Umpan balik belum berhasil disusun. Jawabanmu tetap aman; silakan coba lagi.");
       const message = error instanceof Error ? error.message : "Umpan balik AI sedang tidak tersedia.";
       throw new Error(message);
     }
@@ -49,4 +50,16 @@ function clamp(value: number) { return Math.max(1, Math.min(4, Math.round(value)
 async function hash(value: string) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function isPaymentRequired(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) return false;
+  const status = "statusCode" in error ? error.statusCode : "status" in error ? error.status : undefined;
+  const message = "message" in error && typeof error.message === "string" ? error.message : "";
+  if (status === 402 || message.toLowerCase().includes("payment required")) return true;
+  return "cause" in error && isPaymentRequired(error.cause);
+}
+
+function hasMessage(error: unknown, expected: string) {
+  return typeof error === "object" && error !== null && "message" in error && typeof error.message === "string" && error.message.includes(expected);
 }
