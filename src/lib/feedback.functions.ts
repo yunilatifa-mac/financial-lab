@@ -40,6 +40,7 @@ export const getFriendlyFeedback = createServerFn({ method: "POST" })
       return normalized;
     } catch (error) {
       if (NoObjectGeneratedError.isInstance(error)) throw new Error("Umpan balik belum berhasil disusun. Jawabanmu tetap aman; silakan coba lagi.");
+      if (isPaymentRequired(error)) throw new Error("Umpan balik AI sedang dijeda karena kredit AI workspace habis. Jawabanmu tetap aman; minta guru atau pengelola mengisi kredit terlebih dahulu.");
       const message = error instanceof Error ? error.message : "Umpan balik AI sedang tidak tersedia.";
       throw new Error(message);
     }
@@ -49,4 +50,8 @@ function clamp(value: number) { return Math.max(1, Math.min(4, Math.round(value)
 async function hash(value: string) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function isPaymentRequired(error: unknown) {
+  return typeof error === "object" && error !== null && "statusCode" in error && error.statusCode === 402;
 }
