@@ -52,7 +52,7 @@ async function hash(value: string) {
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-function isPaymentRequired(error: unknown) {
+function isPaymentRequired(error: unknown): boolean {
   if (typeof error !== "object" || error === null) return false;
   const status = "statusCode" in error ? error.statusCode : "status" in error ? error.status : undefined;
   const message = "message" in error && typeof error.message === "string" ? error.message : "";
