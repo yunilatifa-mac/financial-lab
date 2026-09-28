@@ -53,5 +53,8 @@ async function hash(value: string) {
 }
 
 function isPaymentRequired(error: unknown) {
-  return typeof error === "object" && error !== null && "statusCode" in error && error.statusCode === 402;
+  if (typeof error !== "object" || error === null) return false;
+  const status = "statusCode" in error ? error.statusCode : "status" in error ? error.status : undefined;
+  const message = "message" in error && typeof error.message === "string" ? error.message : "";
+  return status === 402 || message.toLowerCase().includes("payment required");
 }
