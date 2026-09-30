@@ -60,11 +60,12 @@ function isPaymentRequired(error: unknown): boolean {
   return "cause" in error && isPaymentRequired(error.cause);
 }
 
-function hasMessage(error: unknown, expected: string) {
+function hasMessage(error: unknown, expected: string): boolean {
   if (typeof error !== "object" || error === null) return false;
+  const record = error as Record<string, unknown>;
   const fields = ["message", "text", "responseBody"] as const;
-  if (fields.some((field) => field in error && typeof error[field] === "string" && error[field].includes(expected))) return true;
-  return "cause" in error && hasMessage(error.cause, expected);
+  if (fields.some((field) => typeof record[field] === "string" && record[field].includes(expected))) return true;
+  return hasMessage(record["cause"], expected);
 }
 
 function createGuidedFallback(argument: string, reflection: string, serviceNotice: string): FriendlyFeedback {
