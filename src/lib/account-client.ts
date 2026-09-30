@@ -47,6 +47,47 @@ export async function syncStudentChapterProgress(chapterSlugs: string[]) {
   })));
 }
 
+export async function submitChapterToTeacher(input: {
+  chapterSlug: string;
+  chapterNumber: number;
+  chapterTitle: string;
+  practiceScore: number;
+  practiceTotal: number;
+  reflection: string;
+}) {
+  const { data, error: userError } = await supabase.auth.getUser();
+  if (userError || !data.user) return { status: "login_required" as const };
+  const { data: rows, error: readError } = await supabase
+    .from("student_activity_logs")
+    .select("metadata")
+    .eq("user_id", data.user.id)
+    .eq("activity_type", "chapter_completed");
+  if (readError) throw new Error("Progres belum dapat diperiksa.");
+  const alreadySubmitted = (rows ?? []).some((row) => {
+    const metadata = row.metadata;
+    return metadata && typeof metadata === "object" && !Array.isArray(metadata) && metadata["chapterSlug"] === input.chapterSlug;
+  });
+  if (alreadySubmitted) return { status: "already_submitted" as const };
+  const practicePercent = input.practiceTotal > 0 ? Math.round(input.practiceScore / input.practiceTotal * 100) : 0;
+  const { error } = await supabase.from("student_activity_logs").insert({
+    user_id: data.user.id,
+    activity_type: "chapter_completed",
+    activity_label: `Menyerahkan Bab ${input.chapterNumber}: ${input.chapterTitle}`,
+    metadata: {
+      chapterSlug: input.chapterSlug,
+      chapterNumber: input.chapterNumber,
+      practiceScore: input.practiceScore,
+      practiceTotal: input.practiceTotal,
+      practicePercent,
+      reflection: input.reflection.slice(0, 700),
+      submittedToTeacher: true,
+    },
+  });
+  if (error) throw new Error("Progres belum dapat diserahkan kepada guru.");
+  await supabase.from("profiles").update({ last_active_at: new Date().toISOString() }).eq("user_id", data.user.id);
+  return { status: "submitted" as const };
+}
+
 export async function getSavingsHistory(): Promise<SavingsHistory> {
   const { data } = await supabase.auth.getUser();
   if (!data.user) return { entries: [], total: 0 };
