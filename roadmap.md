@@ -17,6 +17,6 @@
 - [x] Tambahkan latihan wajib pada 11 bab, profil owner, dan menu playful pill
 - [x] Perbarui identitas sekolah di Home dan tampilkan aktivitas siswa yang belum selesai pada bagian lencana
 - [x] Ganti ikon kiri atas dan favicon browser dengan foto Yuni Latifa
-- [ ] Pastikan umpan balik misi tetap berguna saat kredit AI belum tersedia
-- [ ] Uji siswa dapat mendaftar, keluar, dan login kembali dengan akun yang sama
+- [x] Pastikan umpan balik misi tetap berguna saat kredit AI belum tersedia
+- [x] Uji siswa dapat mendaftar, keluar, dan login kembali dengan akun yang sama
 - [ ] Tambahkan tombol Serahkan pada Guru di akhir bab dengan login siswa wajib dan notifikasi penyerahan
