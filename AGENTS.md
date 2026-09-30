@@ -12,3 +12,4 @@
 - Catat setoran siswa sebagai `savings_deposit` di log aktivitas agar checklist tetap terkait akun tanpa tabel baru.
 - Gunakan `student_activity_logs` untuk progres bab dan aktivitas fitur siswa agar ruang guru mendapat satu sumber audit yang terkait akun.
 - Simpan hasil latihan akhir bab sebagai metadata `chapter_completed` agar progres dan nilai latihan tetap satu sumber audit.
+- Saat Lovable AI tidak dapat menghasilkan keluaran, tampilkan panduan belajar deterministik dan beri tahu siswa bahwa layanan AI sedang dijeda agar aktivitas tidak buntu.

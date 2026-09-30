@@ -13,7 +13,7 @@ const feedbackOutput = z.object({
   scores: z.object({ data: z.number(), reasoning: z.number(), consequence: z.number(), reflection: z.number() }),
 });
 
-export type FriendlyFeedback = z.infer<typeof feedbackOutput>;
+export type FriendlyFeedback = z.infer<typeof feedbackOutput> & { serviceNotice?: string };
 
 export const getFriendlyFeedback = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => feedbackSchema.parse(input))
@@ -39,8 +39,8 @@ export const getFriendlyFeedback = createServerFn({ method: "POST" })
       }
       return normalized;
     } catch (error) {
-      if (isPaymentRequired(error)) throw new Error("Umpan balik AI sedang dijeda karena kredit AI workspace habis. Jawabanmu tetap aman; minta guru atau pengelola mengisi kredit terlebih dahulu.");
-      if (NoObjectGeneratedError.isInstance(error) || hasMessage(error, "No output generated")) throw new Error("Umpan balik belum berhasil disusun. Jawabanmu tetap aman; silakan coba lagi.");
+      if (isPaymentRequired(error)) return createGuidedFallback(data.argument, data.reflection, "Umpan balik AI sedang dijeda karena kredit AI belum tersedia. Untuk sementara, panduan belajar otomatis tetap bisa kamu gunakan.");
+      if (NoObjectGeneratedError.isInstance(error) || hasMessage(error, "No output generated")) return createGuidedFallback(data.argument, data.reflection, "Umpan balik AI belum berhasil disusun. Untuk sementara, panduan belajar otomatis tetap bisa kamu gunakan.");
       const message = error instanceof Error ? error.message : "Umpan balik AI sedang tidak tersedia.";
       throw new Error(message);
     }
@@ -61,5 +61,23 @@ function isPaymentRequired(error: unknown): boolean {
 }
 
 function hasMessage(error: unknown, expected: string) {
-  return typeof error === "object" && error !== null && "message" in error && typeof error.message === "string" && error.message.includes(expected);
+  if (typeof error !== "object" || error === null) return false;
+  const fields = ["message", "text", "responseBody"] as const;
+  if (fields.some((field) => field in error && typeof error[field] === "string" && error[field].includes(expected))) return true;
+  return "cause" in error && hasMessage(error.cause, expected);
+}
+
+function createGuidedFallback(argument: string, reflection: string, serviceNotice: string): FriendlyFeedback {
+  const hasArgument = argument.replace(/Klaim:|Bukti:|Alasan dan akibat:|\./g, "").trim().length >= 20;
+  const hasReflection = !reflection.startsWith("Refleksi belum") && reflection.trim().length >= 12;
+  return {
+    encouragement: "Hebat, kamu sudah berani menjelaskan keputusanmu!",
+    dataFeedback: hasArgument ? "Kamu sudah memakai informasi untuk mendukung pilihanmu." : "Tambahkan satu angka atau fakta dari misi agar pilihanmu lebih kuat.",
+    reasoningFeedback: hasArgument ? "Alasanmu sudah menunjukkan hubungan antara pilihan dan kebutuhan." : "Jelaskan mengapa pilihanmu paling sesuai dengan kebutuhan saat ini.",
+    consequenceFeedback: "Coba periksa lagi apa yang terjadi pada sisa uang dan tujuan tabunganmu setelah keputusan ini.",
+    reflectionFeedback: hasReflection ? "Refleksimu menunjukkan kebiasaan baik yang ingin kamu latih." : "Tuliskan satu kebiasaan kecil yang ingin kamu lakukan mulai hari ini.",
+    nextQuestion: "Angka atau fakta apa yang paling menguatkan keputusanmu?",
+    scores: { data: hasArgument ? 3 : 2, reasoning: hasArgument ? 3 : 2, consequence: 2, reflection: hasReflection ? 3 : 2 },
+    serviceNotice,
+  };
 }
