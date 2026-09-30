@@ -22,3 +22,6 @@
 - [x] Tambahkan tombol Serahkan pada Guru di akhir bab dengan login siswa wajib dan notifikasi penyerahan
 
 - [x] Tambahkan reset password sementara siswa oleh guru/super admin dan uji login baru
+
+- [ ] Satukan Simpan Refleksiku dengan Serahkan pada Guru dan wajibkan login siswa
+- [ ] Urutkan menu Misi Finansial, Lab Saya, lalu Kuis Berjenjang
