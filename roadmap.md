@@ -23,5 +23,5 @@
 
 - [x] Tambahkan reset password sementara siswa oleh guru/super admin dan uji login baru
 
-- [ ] Satukan Simpan Refleksiku dengan Serahkan pada Guru dan wajibkan login siswa
-- [ ] Urutkan menu Misi Finansial, Lab Saya, lalu Kuis Berjenjang
+- [x] Satukan Simpan Refleksiku dengan Serahkan pada Guru dan wajibkan login siswa
+- [x] Urutkan menu Misi Finansial, Lab Saya, lalu Kuis Berjenjang
