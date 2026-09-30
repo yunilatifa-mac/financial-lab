@@ -19,3 +19,4 @@
 - [x] Ganti ikon kiri atas dan favicon browser dengan foto Yuni Latifa
 - [ ] Pastikan umpan balik misi tetap berguna saat kredit AI belum tersedia
 - [ ] Uji siswa dapat mendaftar, keluar, dan login kembali dengan akun yang sama
+- [ ] Tambahkan tombol Serahkan pada Guru di akhir bab dengan login siswa wajib dan notifikasi penyerahan
