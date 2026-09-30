@@ -25,3 +25,4 @@
 
 - [x] Satukan Simpan Refleksiku dengan Serahkan pada Guru dan wajibkan login siswa
 - [x] Urutkan menu Misi Finansial, Lab Saya, lalu Kuis Berjenjang
+- [x] Hilangkan tampilan pemantauan progres bab dari Beranda Admin dan Data Siswa
