@@ -20,3 +20,5 @@
 - [x] Pastikan umpan balik misi tetap berguna saat kredit AI belum tersedia
 - [x] Uji siswa dapat mendaftar, keluar, dan login kembali dengan akun yang sama
 - [x] Tambahkan tombol Serahkan pada Guru di akhir bab dengan login siswa wajib dan notifikasi penyerahan
+
+- [x] Tambahkan reset password sementara siswa oleh guru/super admin dan uji login baru

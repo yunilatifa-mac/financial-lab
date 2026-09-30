@@ -172,4 +172,29 @@ export const deleteStudentAccount = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const resetStudentPassword = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ userId: z.string().uuid(), temporaryPassword: passwordSchema }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { data: callerRole } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId).eq("role", "admin").maybeSingle();
+    if (!callerRole) throw new Error("Akses khusus guru dan super admin.");
+    if (data.userId === context.userId) throw new Error("Password admin tidak dapat diubah dari daftar siswa.");
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: targetRoles, error: rolesError } = await supabaseAdmin.from("user_roles").select("role").eq("user_id", data.userId);
+    if (rolesError) throw new Error("Peran akun belum dapat diperiksa.");
+    if (targetRoles?.some((item) => item.role === "admin")) throw new Error("Password akun admin tidak dapat diubah.");
+    if (!targetRoles?.some((item) => item.role === "student")) throw new Error("Akun siswa tidak ditemukan.");
+
+    const { data: updated, error } = await supabaseAdmin.auth.admin.updateUserById(data.userId, { password: data.temporaryPassword });
+    if (error || !updated.user) throw new Error("Password siswa belum dapat direset.");
+    await supabaseAdmin.from("student_activity_logs").insert({
+      user_id: data.userId,
+      activity_type: "password_reset",
+      activity_label: "Password siswa direset oleh guru",
+      metadata: { resetBy: context.userId },
+    });
+    return { ok: true };
+  });
+
 export { emailFor };
