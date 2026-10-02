@@ -5,7 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 const usernameSchema = z.string().trim().toLowerCase().regex(/^[a-z0-9._-]{3,30}$/);
 const passwordSchema = z.string().min(6).max(72);
 const studentPasswordSchema = z.string()
-  .min(8, "Password minimal 8 karakter.")
+  .min(6, "Password minimal 6 karakter.")
   .max(72)
   .regex(/[A-Za-z]/, "Password harus memiliki huruf.")
   .regex(/[0-9]/, "Password harus memiliki angka.");
@@ -49,7 +49,7 @@ export const registerStudent = createServerFn({ method: "POST" })
       const message = error?.message.toLowerCase() ?? "";
       if (message.includes("already")) throw new Error("Username sudah digunakan. Pilih username lain.");
       if (message.includes("weak") || message.includes("easy to guess") || message.includes("pwned")) {
-        throw new Error("Password terlalu mudah ditebak. Gunakan minimal 8 karakter dengan huruf, angka, dan kombinasi yang tidak umum.");
+        throw new Error("Password terlalu mudah ditebak. Gunakan minimal 6 karakter dengan huruf, angka, dan kombinasi yang tidak umum.");
       }
       throw new Error("Pendaftaran belum berhasil. Coba lagi.");
     }
