@@ -24,9 +24,60 @@ export type Misi = {
 
 export const MISI: Misi[] = [
   {
+    slug: "gacha-atau-perlengkapan-sekolah",
+    emoji: "🎮",
+    nomor: "MISI #01",
+    judul: "Gacha Langka atau Perlengkapan Sekolah?",
+    pertanyaanBesar: "Menghabiskan tabungan untuk hadiah acak atau menjaga tujuan yang sudah direncanakan?",
+    cerita: [
+      "Budi punya uang tabungan Rp50.000 untuk membeli buku gambar dan pensil warna minggu depan.",
+      "Namun, ada event limited edition di game favoritnya.",
+      "Budi menggunakan semua uang tabungannya untuk membeli 5 gacha seharga Rp10.000 per gacha demi mendapatkan skin langka.",
+      "Sayangnya, Budi hanya mendapatkan barang biasa. Uangnya habis dan ia bingung saat harus membeli perlengkapan sekolah.",
+    ],
+    pemantik: "Pernahkah kamu ingin membeli hadiah acak di game karena takut event-nya segera berakhir?",
+    pemantikPilihan: ["🟢 Pernah", "🟡 Kadang-kadang", "🔵 Belum pernah"],
+    alur: ["Tabungan Rp50.000", "5 gacha × Rp10.000", "Sisa Rp0"],
+    data: [
+      { kondisi: "Tabungan Budi", nilai: "Rp50.000" },
+      { kondisi: "Tujuan tabungan", nilai: "Buku gambar dan pensil warna" },
+      { kondisi: "Harga satu gacha", nilai: "Rp10.000" },
+      { kondisi: "Jumlah gacha yang dibeli", nilai: "5 kali" },
+      { kondisi: "Hasil gacha", nilai: "Barang biasa, bukan skin langka" },
+    ],
+    bukti: [
+      { label: "📒 Buku gambar untuk kegiatan sekolah", jenis: "kebutuhan" },
+      { label: "🖍️ Pensil warna untuk belajar", jenis: "kebutuhan" },
+      { label: "🎁 Gacha untuk mencoba mendapat skin langka", jenis: "keinginan" },
+      { label: "⏳ Membeli karena event terbatas", jenis: "keinginan" },
+    ],
+    tantangan: [
+      { soal: "5 × Rp10.000 = ? (total uang untuk gacha)", jawaban: 50000, petunjuk: "jumlah gacha × harga satu gacha" },
+      { soal: "Rp50.000 − Rp50.000 = ? (sisa tabungan Budi)", jawaban: 0, petunjuk: "tabungan awal − total gacha" },
+      { soal: "Jika Budi kembali menabung Rp5.000 per hari, berapa hari untuk mencapai Rp50.000?", jawaban: 10, petunjuk: "50.000 ÷ 5.000" },
+    ],
+    pilihan: [
+      { kode: "A", emoji: "🎮", teks: "Menghabiskan tabungan untuk mencoba gacha lagi" },
+      { kode: "B", emoji: "📚", teks: "Menjaga tabungan untuk membeli perlengkapan sekolah" },
+      { kode: "C", emoji: "👨‍👩‍👧", teks: "Berhenti sejenak dan membicarakan pembelian game dengan orang tua" },
+    ],
+    alasan: [
+      "karena perlengkapan sekolah lebih dibutuhkan",
+      "karena hadiah gacha tidak dapat dipastikan",
+      "karena tabungan dibuat untuk tujuan yang penting",
+      "karena event terbatas membuat saya ingin segera membeli",
+      "karena saya perlu meminta pertimbangan orang dewasa",
+    ],
+    refleksi: [
+      "Apa yang kamu pelajari dari keputusan Budi?",
+      "Mengapa hadiah acak perlu dipikirkan sebelum dibeli?",
+      "Apa yang akan kamu lakukan saat keinginan mendadak mengganggu tujuan tabunganmu?",
+    ],
+  },
+  {
     slug: "diskon-besar",
     emoji: "🛍️",
-    nomor: "MISI #01",
+    nomor: "MISI #02",
     judul: "Diskon Besar, Benarkah Hemat?",
     pertanyaanBesar: "Beli karena murah atau tahan karena belum membutuhkan?",
     cerita: [
@@ -82,7 +133,7 @@ export const MISI: Misi[] = [
   {
     slug: "game-atau-menabung",
     emoji: "🎮",
-    nomor: "MISI #02",
+    nomor: "MISI #03",
     judul: "Game Baru atau Menabung?",
     pertanyaanBesar: "Seru sebentar atau bahagia lebih lama?",
     cerita: [
@@ -130,7 +181,7 @@ export const MISI: Misi[] = [
   {
     slug: "jajan-atau-mimpi",
     emoji: "🍔",
-    nomor: "MISI #03",
+    nomor: "MISI #04",
     judul: "Jajan Sekarang atau Menabung untuk Impian?",
     pertanyaanBesar: "Berapa harga mimpimu dalam jajan harian?",
     cerita: [
@@ -178,7 +229,7 @@ export const MISI: Misi[] = [
   {
     slug: "gratis-atau-risiko",
     emoji: "📱",
-    nomor: "MISI #04",
+    nomor: "MISI #05",
     judul: "Gratis atau Ada Risikonya?",
     pertanyaanBesar: "Apakah semua yang gratis benar-benar tanpa biaya?",
     cerita: [
@@ -225,7 +276,7 @@ export const MISI: Misi[] = [
   {
     slug: "bayar-sekarang",
     emoji: "💳",
-    nomor: "MISI #05",
+    nomor: "MISI #06",
     judul: "Bayar Sekarang atau Rencanakan Dahulu?",
     pertanyaanBesar: "Membeli dulu lalu bingung, atau merencanakan dulu lalu tenang?",
     cerita: [
@@ -273,7 +324,7 @@ export const MISI: Misi[] = [
   {
     slug: "kata-influencer",
     emoji: "📢",
-    nomor: "MISI #06",
+    nomor: "MISI #07",
     judul: "Influencer Bilang Wajib Punya — Benarkah?",
     pertanyaanBesar: "Siapa yang sebenarnya memutuskan isi dompetmu?",
     cerita: [

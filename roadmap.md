@@ -27,3 +27,4 @@
 - [x] Urutkan menu Misi Finansial, Lab Saya, lalu Kuis Berjenjang
 - [x] Hilangkan tampilan pemantauan progres bab dari Beranda Admin dan Data Siswa
 - [x] Selaraskan aturan password pendaftaran dan tampilkan alasan yang jelas saat password ditolak
+- [x] Tambahkan misi Budi tentang gacha dan perlengkapan sekolah sebagai Misi #01
