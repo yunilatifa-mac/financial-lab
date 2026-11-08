@@ -1,3 +1,4 @@
+/// <reference types="bun" />
 import { describe, expect, test } from "bun:test";
 import { financeChartData, financeEntrySchema, summarizeFinance, type FinanceEntry } from "./finance-ledger";
 
