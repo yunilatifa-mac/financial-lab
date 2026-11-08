@@ -12,6 +12,7 @@ const NAV = [
   { to: "/materi", label: "Materi", icon: BookOpen, accent: "nav-sunny" },
   { to: "/misi", label: "Misi Finansial", icon: Target, accent: "nav-mint" },
   { to: "/dashboard", label: "Lab Saya", icon: FlaskConical, accent: "nav-sky" },
+  { to: "/rekap", label: "Rekap Keuangan", icon: ChartPie, accent: "nav-blossom" },
   { to: "/evaluasi", label: "Kuis Berjenjang", icon: Trophy, accent: "nav-sunny" },
   { to: "/kalkulator", label: "Kalkulator", icon: Calculator, accent: "nav-sunny" },
   { to: "/rencana", label: "Rencanaku", icon: NotebookPen, accent: "nav-mint" },
@@ -25,6 +26,7 @@ const BOTTOM = [
   { to: "/materi", label: "Materi", icon: BookOpen, accent: "nav-sunny" },
   { to: "/misi", label: "Misi", icon: Target, accent: "nav-mint" },
   { to: "/dashboard", label: "Lab Saya", icon: FlaskConical, accent: "nav-sky" },
+  { to: "/rekap", label: "Rekap", icon: ChartPie, accent: "nav-blossom" },
   { to: "/evaluasi", label: "Kuis", icon: Trophy, accent: "nav-sunny" },
 ] as const;
 
