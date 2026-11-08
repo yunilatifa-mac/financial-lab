@@ -110,7 +110,7 @@ export async function getSavingsHistory(): Promise<SavingsHistory> {
   return { entries, total: count ?? entries.length };
 }
 
-export async function syncStudentFinance(input: { balance: number; period: "harian" | "mingguan"; dreamTarget?: string | null; depositAmount?: number }) {
+export async function syncStudentFinance(input: { balance: number; period: "harian" | "mingguan"; dreamTarget?: string | null; depositAmount?: number; withdrawAmount?: number }) {
   const { data } = await supabase.auth.getUser();
   if (!data.user) return null;
   const balance = Math.max(0, Math.round(input.balance));
@@ -118,18 +118,86 @@ export async function syncStudentFinance(input: { balance: number; period: "hari
     supabase.from("profiles").update({ savings_balance: balance, dream_target: input.dreamTarget?.slice(0, 60) ?? null, last_active_at: new Date().toISOString() }).eq("user_id", data.user.id),
     supabase.from("financial_snapshots").insert({ user_id: data.user.id, balance, period: input.period }),
   ]);
-  const amount = Math.max(0, Math.round(input.depositAmount ?? 0));
+  const amount = Math.max(0, Math.round(input.depositAmount ?? input.withdrawAmount ?? 0));
   if (amount === 0) return null;
+  const isDeposit = (input.depositAmount ?? 0) > 0;
   const { data: activity } = await supabase
     .from("student_activity_logs")
     .insert({
       user_id: data.user.id,
-      activity_type: "savings_deposit",
-      activity_label: `Menabung ${amount.toLocaleString("id-ID")} rupiah`,
+      activity_type: isDeposit ? "savings_deposit" : "savings_withdrawal",
+      activity_label: isDeposit ? `Menabung ${amount.toLocaleString("id-ID")} rupiah` : `Mengambil ${amount.toLocaleString("id-ID")} rupiah`,
       metadata: { amount, balance },
     })
     .select("id,created_at")
     .single();
   if (!activity) return null;
   return { id: activity.id, amount, balance, createdAt: activity.created_at } satisfies SavingsEntry;
+}
+
+export type FinanceDay = {
+  date: string;
+  label: string;
+  income: number;
+  expense: number;
+};
+
+export type FinanceRecap = {
+  days: FinanceDay[];
+  totalIncome: number;
+  totalExpense: number;
+  depositCount: number;
+  withdrawalCount: number;
+};
+
+export async function getFinanceRecap(dayCount: 7 | 30): Promise<FinanceRecap> {
+  const empty: FinanceRecap = { days: [], totalIncome: 0, totalExpense: 0, depositCount: 0, withdrawalCount: 0 };
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return empty;
+  const since = new Date();
+  since.setHours(0, 0, 0, 0);
+  since.setDate(since.getDate() - (dayCount - 1));
+  const { data: rows } = await supabase
+    .from("student_activity_logs")
+    .select("activity_type,metadata,created_at")
+    .eq("user_id", data.user.id)
+    .in("activity_type", ["savings_deposit", "savings_withdrawal"])
+    .gte("created_at", since.toISOString())
+    .order("created_at", { ascending: true })
+    .limit(500);
+
+  const dayMap = new Map<string, FinanceDay>();
+  for (let i = 0; i < dayCount; i++) {
+    const day = new Date(since);
+    day.setDate(since.getDate() + i);
+    const key = day.toISOString().slice(0, 10);
+    dayMap.set(key, {
+      date: key,
+      label: new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short" }).format(day),
+      income: 0,
+      expense: 0,
+    });
+  }
+
+  const recap: FinanceRecap = { ...empty, days: [] };
+  for (const row of rows ?? []) {
+    const metadata = row.metadata;
+    if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) continue;
+    const amount = metadata["amount"];
+    if (typeof amount !== "number") continue;
+    const key = row.created_at.slice(0, 10);
+    const day = dayMap.get(key);
+    if (!day) continue;
+    if (row.activity_type === "savings_deposit") {
+      day.income += amount;
+      recap.totalIncome += amount;
+      recap.depositCount += 1;
+    } else {
+      day.expense += amount;
+      recap.totalExpense += amount;
+      recap.withdrawalCount += 1;
+    }
+  }
+  recap.days = [...dayMap.values()];
+  return recap;
 }

@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ArrowLeft, BookOpenCheck, ClipboardCheck, Home, LogOut, Menu, Search, Settings, ShieldCheck, UserRoundSearch, WalletCards } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, ClipboardCheck, Home, LogOut, Menu, Search, Settings, UserRoundSearch, WalletCards } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -17,7 +17,7 @@ const ITEMS = [
 ] as const;
 
 function Navigation({ active, onChange }: { active: AdminView; onChange: (view: AdminView) => void }) {
-  return <nav className="grid gap-1">{ITEMS.map((item) => { const Icon = item.icon; return <Button key={item.id} variant={active === item.id ? "secondary" : "ghost"} className="h-11 justify-start" onClick={() => onChange(item.id)}><Icon />{item.label}</Button>; })}<Button asChild variant="ghost" className="h-11 justify-start"><Link to="/admin/kelas"><ShieldCheck />Kelas Langsung</Link></Button></nav>;
+  return <nav className="grid gap-1">{ITEMS.map((item) => { const Icon = item.icon; return <Button key={item.id} variant={active === item.id ? "secondary" : "ghost"} className="h-11 justify-start" onClick={() => onChange(item.id)}><Icon />{item.label}</Button>; })}</nav>;
 }
 
 export function AdminShell({ children, active, onChange }: { children: ReactNode; active: AdminView; onChange: (view: AdminView) => void }) {

@@ -1,7 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { NoObjectGeneratedError, Output, streamText } from "ai";
 import { z } from "zod";
-import { feedbackSchema } from "./live-class.schemas";
+const feedbackSchema = z.object({
+  missionTitle: z.string().min(1).max(200),
+  dataContext: z.string().max(2000),
+  argument: z.string().max(2000),
+  reflection: z.string().max(2000),
+});
 
 const feedbackOutput = z.object({
   encouragement: z.string(),
@@ -31,12 +36,6 @@ export const getFriendlyFeedback = createServerFn({ method: "POST" })
       });
       const output = await result.output;
       const normalized = { ...output, scores: { data: clamp(output.scores.data), reasoning: clamp(output.scores.reasoning), consequence: clamp(output.scores.consequence), reflection: clamp(output.scores.reflection) } };
-      if (data.studentToken && data.step !== undefined) {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const tokenHash = await hash(data.studentToken);
-        const { data: participant } = await supabaseAdmin.from("live_participants").select("id,session_id").eq("student_token_hash", tokenHash).maybeSingle();
-        if (participant) await supabaseAdmin.from("live_submissions").upsert({ session_id: participant.session_id, participant_id: participant.id, step: data.step, kind: data.step === 7 ? "reflection" : "argument", content: { argument: data.argument, reflection: data.reflection }, ai_feedback: normalized }, { onConflict: "participant_id,step,kind" });
-      }
       return normalized;
     } catch (error) {
       if (isPaymentRequired(error)) return createGuidedFallback(data.argument, data.reflection, "Umpan balik AI sedang dijeda karena kredit AI belum tersedia. Untuk sementara, panduan belajar otomatis tetap bisa kamu gunakan.");
@@ -47,10 +46,6 @@ export const getFriendlyFeedback = createServerFn({ method: "POST" })
   });
 
 function clamp(value: number) { return Math.max(1, Math.min(4, Math.round(value))); }
-async function hash(value: string) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
-  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
 
 function isPaymentRequired(error: unknown): boolean {
   if (typeof error !== "object" || error === null) return false;
