@@ -29,4 +29,4 @@
 - [x] Selaraskan aturan password pendaftaran dan tampilkan alasan yang jelas saat password ditolak
 - [x] Tambahkan misi Budi tentang gacha dan perlengkapan sekolah sebagai Misi #01
 - [x] Hapus fitur Kelas Langsung dan ganti dengan Dasboard Rekap Keuangan (grafik + diagram lingkaran pemasukan/pengeluaran)
-- [ ] Tambahkan dan uji Misi #08 tentang meminjam uang serta Misi #09 tentang berbagi untuk teman yang terkena musibah
+- [x] Tambahkan dan uji Misi #08 tentang meminjam uang serta Misi #09 tentang berbagi untuk teman yang terkena musibah
