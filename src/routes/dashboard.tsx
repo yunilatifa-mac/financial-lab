@@ -73,7 +73,7 @@ function Dashboard() {
         <div className="min-w-0"><p className="font-bold text-accent-foreground">👋 Halo, Sahabat Cerdas!</p><h1 className="truncate text-3xl">{lms.nama}</h1><p className="text-sm font-bold text-foreground/70">Kelas {lms.kelas} • {level.emoji} {level.nama}</p></div>
         <Link to="/misi" className="dashboard-control shrink-0 bg-sunny px-4 py-3 font-display font-extrabold text-accent-foreground">🎯 Mulai Misi</Link>
       </div>
-      <Link to="/kelas" className="dashboard-panel press grid gap-3 bg-sky p-5 text-primary-foreground sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"><span className="text-4xl">🏫</span><span><b className="block font-display text-xl">Kelas Langsung</b><span className="text-sm font-bold">Masukkan kode guru, ikuti tahap bersama, dan kirim jawabanmu.</span></span><span className="font-black">Gabung →</span></Link>
+      <FinanceEvaluation signedIn={lms.masuk} />
       <div className="grid gap-5 lg:grid-cols-2">
         <article className="dashboard-panel overflow-hidden bg-mint-soft p-6">
           <p className="text-sm font-extrabold text-secondary-foreground">💰 SALDO CELENGAN</p><p className="mt-2 font-display text-4xl font-black">{rupiah(lms.saldo)}</p>
@@ -95,7 +95,6 @@ function Dashboard() {
         </article>
         <article className="dashboard-panel bg-blossom-soft p-6"><p className="text-sm font-extrabold text-foreground">🎯 MIMPI SAYA</p>{lms.mimpi ? <><h2 className="mt-2 text-2xl">{lms.mimpi.emoji} {lms.mimpi.nama}</h2><p className="text-sm font-bold text-foreground/70">{rupiah(lms.mimpi.tabungan)} dari {rupiah(lms.mimpi.harga)}</p><div className="mt-4 h-5 overflow-hidden rounded-full border-2 border-panel-border bg-card"><div className="h-full bg-mint" style={{width:`${progress}%`}}/></div><div className="mt-2 flex justify-between gap-3 text-sm font-bold"><span>{progress}% tercapai</span><span className="text-right">Kurang {rupiah(Math.max(0,lms.mimpi.harga-lms.mimpi.tabungan))}</span></div></> : <><div className="mt-3 text-5xl">🚲</div><h2 className="mt-2 text-xl">Impianmu menunggu!</h2><p className="text-sm font-bold text-foreground/70">Tetapkan target dan lihat langkah kecilmu menjadi besar.</p></>}<Link to="/rencana" className="dashboard-control mt-5 inline-block bg-card px-4 py-2 font-bold">Atur impian →</Link></article>
       </div>
-      <FinanceEvaluation signedIn={lms.masuk} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{([
         ["🎯","Misi selesai",`${lms.misiSelesai.length} dari 6`,`/misi`,"bg-sunny-soft"],
         ["📁","Kartu keputusan",`${lms.kartu.length} tersimpan`,`/portofolio`,"bg-sky-soft"],

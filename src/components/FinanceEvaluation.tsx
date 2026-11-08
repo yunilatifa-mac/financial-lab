@@ -64,7 +64,7 @@ export function FinanceEvaluation({ signedIn }: { signedIn: boolean }) {
 
   return <section aria-labelledby="finance-heading" className="min-w-0 border-t-2 border-panel-border/20 pt-6">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div><p className="mb-1 flex items-center gap-2 text-sm font-extrabold text-primary"><ChartColumn size={18} /> CATATAN UANGKU</p><h2 id="finance-heading" className="text-2xl">Evaluasi Pemasukan &amp; Pengeluaran</h2></div>
+      <div><p className="mb-1 flex items-center gap-2 text-sm font-extrabold text-primary"><ChartColumn size={18} /> PEMASUKAN &amp; PENGELUARAN</p><h2 id="finance-heading" className="text-2xl">Dasboard Rekap Keuangan</h2></div>
       <label className="grid gap-1 text-sm font-bold">Periode evaluasi<select value={month} onChange={(event) => { setMonth(event.target.value); setPage(0); }} className={fieldClass}><option value="all">Semua waktu</option>{months.map((value) => <option key={value} value={value}>{monthLabel(value)}</option>)}</select></label>
     </div>
 
