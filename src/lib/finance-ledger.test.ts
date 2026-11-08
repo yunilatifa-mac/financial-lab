@@ -21,7 +21,7 @@ describe("evaluasi pemasukan dan pengeluaran", () => {
     expect(financeChartData(entries, true)).toEqual([{ date: "2026-11", income: 50000, expense: 15000 }]);
   });
   test("pengeluaran lebih besar menghasilkan selisih negatif", () => {
-    expect(summarizeFinance([entries[1]])).toEqual({ income: 0, expense: 10000, difference: -10000 });
+    expect(summarizeFinance([{ id: "expense", kind: "expense", amount: 10000, date: "2026-11-08", description: "Buku" }])).toEqual({ income: 0, expense: 10000, difference: -10000 });
   });
   test("catatan kosong bernilai nol", () => {
     expect(summarizeFinance([])).toEqual({ income: 0, expense: 0, difference: 0 });
