@@ -80,7 +80,6 @@ export type LmsState = {
   refleksiBab: Record<string, string>;
   proyekAkhir: ProyekKeuangan | null;
   newsProgress: NewsProgress;
-  liveSession: { teacherToken?: string; studentToken?: string; participantId?: string; code?: string } | null;
 };
 
 const KEY = "cerdas-finansial-v1";
@@ -109,7 +108,6 @@ const initial: LmsState = {
     numeracyDone: false,
     reflections: [],
   },
-  liveSession: null,
 };
 
 let state: LmsState = initial;

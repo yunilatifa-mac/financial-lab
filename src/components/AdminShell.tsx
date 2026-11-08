@@ -17,7 +17,7 @@ const ITEMS = [
 ] as const;
 
 function Navigation({ active, onChange }: { active: AdminView; onChange: (view: AdminView) => void }) {
-  return <nav className="grid gap-1">{ITEMS.map((item) => { const Icon = item.icon; return <Button key={item.id} variant={active === item.id ? "secondary" : "ghost"} className="h-11 justify-start" onClick={() => onChange(item.id)}><Icon />{item.label}</Button>; })}<Button asChild variant="ghost" className="h-11 justify-start"><Link to="/admin/kelas"><ShieldCheck />Kelas Langsung</Link></Button></nav>;
+  return <nav className="grid gap-1">{ITEMS.map((item) => { const Icon = item.icon; return <Button key={item.id} variant={active === item.id ? "secondary" : "ghost"} className="h-11 justify-start" onClick={() => onChange(item.id)}><Icon />{item.label}</Button>; })}</nav>;
 }
 
 export function AdminShell({ children, active, onChange }: { children: ReactNode; active: AdminView; onChange: (view: AdminView) => void }) {
