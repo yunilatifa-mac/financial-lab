@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Gate } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { levelDari, rupiah, setLms, useLms } from "@/lib/lms-store";
+import { MISI } from "@/lib/misi-data";
 import { getFinanceRecap, getSavingsHistory, recordStudentActivity, syncStudentFinance, type FinanceRecap, type SavingsHistory } from "@/lib/account-client";
 
 export const Route = createFileRoute("/dashboard")({
@@ -108,7 +109,7 @@ function Dashboard() {
         <article className="dashboard-panel bg-blossom-soft p-6"><p className="text-sm font-extrabold text-foreground">🎯 MIMPI SAYA</p>{lms.mimpi ? <><h2 className="mt-2 text-2xl">{lms.mimpi.emoji} {lms.mimpi.nama}</h2><p className="text-sm font-bold text-foreground/70">{rupiah(lms.mimpi.tabungan)} dari {rupiah(lms.mimpi.harga)}</p><div className="mt-4 h-5 overflow-hidden rounded-full border-2 border-panel-border bg-card"><div className="h-full bg-mint" style={{width:`${progress}%`}}/></div><div className="mt-2 flex justify-between gap-3 text-sm font-bold"><span>{progress}% tercapai</span><span className="text-right">Kurang {rupiah(Math.max(0,lms.mimpi.harga-lms.mimpi.tabungan))}</span></div></> : <><div className="mt-3 text-5xl">🚲</div><h2 className="mt-2 text-xl">Impianmu menunggu!</h2><p className="text-sm font-bold text-foreground/70">Tetapkan target dan lihat langkah kecilmu menjadi besar.</p></>}<Link to="/rencana" className="dashboard-control mt-5 inline-block bg-card px-4 py-2 font-bold">Atur impian →</Link></article>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{([
-        ["🎯","Misi selesai",`${lms.misiSelesai.length} dari 6`,`/misi`,"bg-sunny-soft"],
+        ["🎯","Misi selesai",`${lms.misiSelesai.length} dari ${MISI.length}`,`/misi`,"bg-sunny-soft"],
         ["📁","Kartu keputusan",`${lms.kartu.length} tersimpan`,`/portofolio`,"bg-sky-soft"],
         ["🏅","Lencana",`${lms.badge.length} didapat`,`/portofolio`,"bg-peach-soft"],
         ["🧮","Alat berpikir","Hitung pilihanmu","/kalkulator","bg-mint-soft"],
