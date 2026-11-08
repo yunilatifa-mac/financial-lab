@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ArrowLeft, BookOpenCheck, ClipboardCheck, Home, LogOut, Menu, Search, Settings, ShieldCheck, UserRoundSearch, WalletCards } from "lucide-react";
+import { ArrowLeft, BookOpenCheck, ClipboardCheck, Home, LogOut, Menu, Search, Settings, UserRoundSearch, WalletCards } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
