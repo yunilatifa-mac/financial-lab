@@ -4,7 +4,7 @@ import { levelDari, rupiah, useLms, keluar } from "@/lib/lms-store";
 import maskot from "@/assets/maskot-koin.png";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Calculator, ClipboardCheck, FlaskConical, FolderHeart, GraduationCap, House, Music2, Newspaper, NotebookPen, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
+import { BookOpen, Calculator, ChartPie, ClipboardCheck, FlaskConical, FolderHeart, GraduationCap, House, Music2, Newspaper, NotebookPen, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 
 const NAV = [
   { to: "/", label: "Home", icon: House, accent: "nav-sky" },
@@ -12,6 +12,7 @@ const NAV = [
   { to: "/materi", label: "Materi", icon: BookOpen, accent: "nav-sunny" },
   { to: "/misi", label: "Misi Finansial", icon: Target, accent: "nav-mint" },
   { to: "/dashboard", label: "Lab Saya", icon: FlaskConical, accent: "nav-sky" },
+  { to: "/rekap", label: "Rekap Keuangan", icon: ChartPie, accent: "nav-blossom" },
   { to: "/evaluasi", label: "Kuis Berjenjang", icon: Trophy, accent: "nav-sunny" },
   { to: "/kalkulator", label: "Kalkulator", icon: Calculator, accent: "nav-sunny" },
   { to: "/rencana", label: "Rencanaku", icon: NotebookPen, accent: "nav-mint" },
@@ -25,6 +26,7 @@ const BOTTOM = [
   { to: "/materi", label: "Materi", icon: BookOpen, accent: "nav-sunny" },
   { to: "/misi", label: "Misi", icon: Target, accent: "nav-mint" },
   { to: "/dashboard", label: "Lab Saya", icon: FlaskConical, accent: "nav-sky" },
+  { to: "/rekap", label: "Rekap", icon: ChartPie, accent: "nav-blossom" },
   { to: "/evaluasi", label: "Kuis", icon: Trophy, accent: "nav-sunny" },
 ] as const;
 
@@ -76,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
 
       <nav className="fixed bottom-0 left-0 right-0 z-30 bg-background/95 px-2 pb-2 pt-2 shadow-pop backdrop-blur md:hidden" aria-label="Menu fitur ponsel">
-        <div className="grid grid-cols-6 gap-1">
+        <div className="grid grid-cols-7 gap-1">
           {BOTTOM.map((n) => { const Icon=n.icon; return (
             <Link
               key={n.to}

@@ -19,6 +19,7 @@ import { Route as MateriRouteRouteImport } from './routes/materi/route'
 import { Route as MisiRouteRouteImport } from './routes/misi/route'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PortofolioRouteImport } from './routes/portofolio'
+import { Route as RekapRouteImport } from './routes/rekap'
 import { Route as RencanaRouteImport } from './routes/rencana'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
@@ -77,6 +78,11 @@ const PortofolioRoute = PortofolioRouteImport.update({
   path: '/portofolio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RekapRoute = RekapRouteImport.update({
+  id: '/rekap',
+  path: '/rekap',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RencanaRoute = RencanaRouteImport.update({
   id: '/rencana',
   path: '/rencana',
@@ -128,6 +134,7 @@ export interface FileRoutesByFullPath {
   '/masuk': typeof MasukRoute
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
+  '/rekap': typeof RekapRoute
   '/rencana': typeof RencanaRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/masuk': typeof MasukRoute
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
+  '/rekap': typeof RekapRoute
   '/rencana': typeof RencanaRoute
   '/admin/login': typeof AdminLoginRoute
   '/materi/$slug': typeof MateriSlugRoute
@@ -165,6 +173,7 @@ export interface FileRoutesById {
   '/masuk': typeof MasukRoute
   '/news': typeof NewsRoute
   '/portofolio': typeof PortofolioRoute
+  '/rekap': typeof RekapRoute
   '/rencana': typeof RencanaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
@@ -186,6 +195,7 @@ export interface FileRouteTypes {
     | '/masuk'
     | '/news'
     | '/portofolio'
+    | '/rekap'
     | '/rencana'
     | '/admin'
     | '/admin/login'
@@ -203,6 +213,7 @@ export interface FileRouteTypes {
     | '/masuk'
     | '/news'
     | '/portofolio'
+    | '/rekap'
     | '/rencana'
     | '/admin/login'
     | '/materi/$slug'
@@ -222,6 +233,7 @@ export interface FileRouteTypes {
     | '/masuk'
     | '/news'
     | '/portofolio'
+    | '/rekap'
     | '/rencana'
     | '/_authenticated/admin'
     | '/admin/login'
@@ -243,6 +255,7 @@ export interface RootRouteChildren {
   MasukRoute: typeof MasukRoute
   NewsRoute: typeof NewsRoute
   PortofolioRoute: typeof PortofolioRoute
+  RekapRoute: typeof RekapRoute
   RencanaRoute: typeof RencanaRoute
   AdminLoginRoute: typeof AdminLoginRoute
 }
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       path: '/portofolio'
       fullPath: '/portofolio'
       preLoaderRoute: typeof PortofolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rekap': {
+      id: '/rekap'
+      path: '/rekap'
+      fullPath: '/rekap'
+      preLoaderRoute: typeof RekapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rencana': {
@@ -442,6 +462,7 @@ const rootRouteChildren: RootRouteChildren = {
   MasukRoute: MasukRoute,
   NewsRoute: NewsRoute,
   PortofolioRoute: PortofolioRoute,
+  RekapRoute: RekapRoute,
   RencanaRoute: RencanaRoute,
   AdminLoginRoute: AdminLoginRoute,
 }
