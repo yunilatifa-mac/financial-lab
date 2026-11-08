@@ -4,7 +4,7 @@ import { levelDari, rupiah, useLms, keluar } from "@/lib/lms-store";
 import maskot from "@/assets/maskot-koin.png";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { BookOpen, Calculator, ClipboardCheck, FlaskConical, FolderHeart, GraduationCap, House, Music2, Newspaper, NotebookPen, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
+import { BookOpen, Calculator, ChartPie, ClipboardCheck, FlaskConical, FolderHeart, GraduationCap, House, Music2, Newspaper, NotebookPen, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 
 const NAV = [
   { to: "/", label: "Home", icon: House, accent: "nav-sky" },
