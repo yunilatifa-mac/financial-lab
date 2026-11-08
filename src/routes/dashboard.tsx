@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Gate } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { levelDari, rupiah, setLms, useLms } from "@/lib/lms-store";
-import { getSavingsHistory, recordStudentActivity, syncStudentFinance, type SavingsHistory } from "@/lib/account-client";
+import { getFinanceRecap, getSavingsHistory, recordStudentActivity, syncStudentFinance, type FinanceRecap, type SavingsHistory } from "@/lib/account-client";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ meta: [
@@ -25,6 +25,8 @@ function Dashboard() {
   const [mode, setMode] = useState<"isi" | "ambil">("isi");
   const [saving, setSaving] = useState(false);
   const [savingsHistory, setSavingsHistory] = useState<SavingsHistory>({ entries: [], total: 0 });
+  const [recapDays, setRecapDays] = useState<7 | 30>(7);
+  const [recap, setRecap] = useState<FinanceRecap>({ days: [], totalIncome: 0, totalExpense: 0, depositCount: 0, withdrawalCount: 0 });
   const progress = lms.mimpi ? Math.min(100, Math.round((lms.mimpi.tabungan / lms.mimpi.harga) * 100)) : 0;
 
   useEffect(() => {
@@ -37,6 +39,16 @@ function Dashboard() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    void getFinanceRecap(recapDays).then((result) => {
+      if (active) setRecap(result);
+    });
+    return () => {
+      active = false;
+    };
+  }, [recapDays]);
 
   async function saveBalance() {
     const amount = Math.max(0, Number(jumlah) || 0);
@@ -52,15 +64,16 @@ function Dashboard() {
       balance: next,
       period: lms.periode,
       dreamTarget: lms.mimpi?.nama ?? null,
-      ...(mode === "isi" ? { depositAmount: amount } : {}),
+      ...(mode === "isi" ? { depositAmount: amount } : { withdrawAmount: amount }),
     };
     const saved = await syncStudentFinance(financeInput);
-    if (saved) {
+    if (saved && mode === "isi") {
       setSavingsHistory((current) => ({
         total: current.total + 1,
         entries: [saved, ...current.entries].slice(0, 5),
       }));
     }
+    void getFinanceRecap(recapDays).then(setRecap);
     setSaving(false);
     setJumlah("");
     toast.success(mode === "isi" ? "Keren! Setoranmu sudah masuk checklist." : "Sebelum mengambil uang, pikirkan: kebutuhan atau keinginan?");
