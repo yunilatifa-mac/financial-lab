@@ -85,7 +85,7 @@ function Dashboard() {
         <div className="min-w-0"><p className="font-bold text-accent-foreground">👋 Halo, Sahabat Cerdas!</p><h1 className="truncate text-3xl">{lms.nama}</h1><p className="text-sm font-bold text-foreground/70">Kelas {lms.kelas} • {level.emoji} {level.nama}</p></div>
         <Link to="/misi" className="dashboard-control shrink-0 bg-sunny px-4 py-3 font-display font-extrabold text-accent-foreground">🎯 Mulai Misi</Link>
       </div>
-      <Link to="/kelas" className="dashboard-panel press grid gap-3 bg-sky p-5 text-primary-foreground sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"><span className="text-4xl">🏫</span><span><b className="block font-display text-xl">Kelas Langsung</b><span className="text-sm font-bold">Masukkan kode guru, ikuti tahap bersama, dan kirim jawabanmu.</span></span><span className="font-black">Gabung →</span></Link>
+      <FinanceRecapPanel recap={recap} recapDays={recapDays} onChangeDays={setRecapDays} />
       <div className="grid gap-5 lg:grid-cols-2">
         <article className="dashboard-panel overflow-hidden bg-mint-soft p-6">
           <p className="text-sm font-extrabold text-secondary-foreground">💰 SALDO CELENGAN</p><p className="mt-2 font-display text-4xl font-black">{rupiah(lms.saldo)}</p>
