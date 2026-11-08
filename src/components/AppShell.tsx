@@ -78,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
 
       <nav className="fixed bottom-0 left-0 right-0 z-30 bg-background/95 px-2 pb-2 pt-2 shadow-pop backdrop-blur md:hidden" aria-label="Menu fitur ponsel">
-        <div className="grid grid-cols-6 gap-1">
+        <div className="grid grid-cols-7 gap-1">
           {BOTTOM.map((n) => { const Icon=n.icon; return (
             <Link
               key={n.to}
