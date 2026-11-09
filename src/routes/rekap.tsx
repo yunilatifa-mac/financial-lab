@@ -51,7 +51,7 @@ function RekapPage() {
   }, [recapDays]);
 
   return <Gate>
-    <section className="grid gap-6">
+    <section className="grid min-w-0 gap-6">
       {error && <p role="alert" className="font-bold text-destructive">{error}</p>}
       {loading ? <p role="status">Memuat rekap keuangan…</p> : <FinanceRecapPanel recap={recap} recapDays={recapDays} onChangeDays={setRecapDays} />}
     </section>
@@ -75,9 +75,9 @@ function FinanceRecapPanel({ recap, recapDays, onChangeDays }: { recap: FinanceR
         : "Hmm, kamu lebih sering mengambil daripada menabung pada periode ini. Coba pikirkan lagi: kebutuhan atau keinginan?";
 
   return (
-    <section className="dashboard-panel bg-sky-soft p-5 sm:p-6" aria-label="Dasboard Rekap Keuangan">
+    <section className="dashboard-panel min-w-0 bg-sky-soft p-5 sm:p-6" aria-label="Dasboard Rekap Keuangan">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="text-sm font-extrabold text-primary">📊 DASBOARD REKAP KEUANGAN</p>
           <h1 className="mt-1 font-display text-2xl">Pola Uangmu, Terlihat Jelas!</h1>
           <p className="text-sm font-bold text-foreground/70">Lihat pemasukan dan pengeluaranmu, lalu evaluasi kebiasaan keuanganmu sendiri.</p>
@@ -97,7 +97,7 @@ function FinanceRecapPanel({ recap, recapDays, onChangeDays }: { recap: FinanceR
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="rounded-xl border-2 border-panel-border bg-card p-4">
+        <div className="min-w-0 rounded-xl border-2 border-panel-border bg-card p-4">
           <p className="font-display font-extrabold">📈 Grafik Harian</p>
           <div className="mt-2 flex gap-4 text-xs font-bold text-foreground/70"><span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm bg-mint" /> Menabung</span><span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm bg-peach" /> Mengambil</span></div>
           {total === 0 ? <p className="mt-6 text-center text-sm font-bold text-foreground/60">Grafik akan muncul setelah kamu mengisi atau mengambil celengan.</p> : (
