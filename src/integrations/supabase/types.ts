@@ -435,7 +435,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      record_savings_transaction: {
+        Args: {
+          p_amount: number
+          p_dream_target?: string
+          p_kind: string
+          p_period: string
+        }
+        Returns: {
+          amount: number
+          balance: number
+          created_at: string
+          id: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "student"
