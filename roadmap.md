@@ -31,3 +31,4 @@
 - [x] Hapus fitur Kelas Langsung dan ganti dengan Dasboard Rekap Keuangan (grafik + diagram lingkaran pemasukan/pengeluaran)
 - [x] Tambahkan dan uji Misi #08 tentang meminjam uang serta Misi #09 tentang berbagi untuk teman yang terkena musibah
 - [x] Pindahkan Dasbor Rekap Keuangan ke menu tersendiri; Lab Saya hanya berisi celengan dan atur impian
+- [ ] Pastikan transaksi langsung tampil di rekap dan saldo mengakumulasi tabungan sebelumnya, termasuk antarperangkat
