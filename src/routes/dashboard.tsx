@@ -4,7 +4,8 @@ import { toast } from "sonner";
 import { Gate } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { levelDari, rupiah, setLms, useLms } from "@/lib/lms-store";
-import { getSavingsHistory, recordStudentActivity, syncStudentFinance, type SavingsHistory } from "@/lib/account-client";
+import { getSavingsBalance, getSavingsHistory, recordStudentActivity, syncStudentFinance, type SavingsHistory } from "@/lib/account-client";
+import { watchFinanceUpdates } from "@/lib/finance-refresh";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ meta: [
@@ -30,40 +31,35 @@ function Dashboard() {
   useEffect(() => {
     let active = true;
     void recordStudentActivity("lab_opened", "Membuka Lab Saya");
-    void getSavingsHistory().then((history) => {
-      if (active) setSavingsHistory(history);
-    });
+    const refresh = () => { void Promise.all([getSavingsHistory(), getSavingsBalance()]).then(([history, balance]) => {
+      if (active) { setSavingsHistory(history); setLms({ saldo: balance }); }
+    }).catch(() => { /* Preserve last confirmed values on a temporary connection failure. */ }); };
+    refresh();
+    const stop = watchFinanceUpdates(refresh);
     return () => {
       active = false;
+      stop();
     };
   }, []);
 
   async function saveBalance() {
     const amount = Math.max(0, Number(jumlah) || 0);
     if (!amount || saving) return;
-    if (mode === "ambil" && amount > lms.saldo) {
-      toast.error("Saldo celenganmu belum cukup.");
-      return;
-    }
-    const next = mode === "isi" ? lms.saldo + amount : lms.saldo - amount;
     setSaving(true);
-    setLms({ saldo: next });
+    try {
     const financeInput = {
-      balance: next,
+      balance: lms.saldo,
       period: lms.periode,
       dreamTarget: lms.mimpi?.nama ?? null,
       ...(mode === "isi" ? { depositAmount: amount } : { withdrawAmount: amount }),
     };
     const saved = await syncStudentFinance(financeInput);
-    if (saved && mode === "isi") {
-      setSavingsHistory((current) => ({
-        total: current.total + 1,
-        entries: [saved, ...current.entries].slice(0, 5),
-      }));
-    }
-    setSaving(false);
+    if (saved) setLms({ saldo: saved.balance });
     setJumlah("");
     toast.success(mode === "isi" ? "Keren! Setoranmu sudah masuk checklist." : "Sebelum mengambil uang, pikirkan: kebutuhan atau keinginan?");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Transaksi belum dapat disimpan.");
+    } finally { setSaving(false); }
   }
 
   return <Gate>
