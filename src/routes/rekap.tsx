@@ -4,6 +4,7 @@ import { Gate } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { rupiah } from "@/lib/lms-store";
 import { getFinanceRecap, recordStudentActivity, type FinanceRecap } from "@/lib/account-client";
+import { watchFinanceUpdates } from "@/lib/finance-refresh";
 
 export const Route = createFileRoute("/rekap")({
   head: () => ({ meta: [
@@ -19,7 +20,9 @@ export const Route = createFileRoute("/rekap")({
 
 function RekapPage() {
   const [recapDays, setRecapDays] = useState<7 | 30>(7);
-  const [recap, setRecap] = useState<FinanceRecap>({ days: [], totalIncome: 0, totalExpense: 0, depositCount: 0, withdrawalCount: 0 });
+  const [recap, setRecap] = useState<FinanceRecap>({ days: [], totalIncome: 0, totalExpense: 0, depositCount: 0, withdrawalCount: 0, savingsBalance: 0 });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     void recordStudentActivity("rekap_opened", "Membuka Dasbor Rekap Keuangan");
@@ -27,17 +30,30 @@ function RekapPage() {
 
   useEffect(() => {
     let active = true;
-    void getFinanceRecap(recapDays).then((result) => {
-      if (active) setRecap(result);
-    });
+    let fetching = false;
+    setLoading(true);
+    const refresh = async () => {
+      if (fetching) return;
+      fetching = true;
+      try {
+        const result = await getFinanceRecap(recapDays);
+        if (active) { setRecap(result); setError(""); }
+      } catch (err) {
+        if (active) setError(err instanceof Error ? err.message : "Rekap belum dapat dimuat.");
+      } finally { fetching = false; if (active) setLoading(false); }
+    };
+    void refresh();
+    const stop = watchFinanceUpdates(() => { void refresh(); });
     return () => {
       active = false;
+      stop();
     };
   }, [recapDays]);
 
   return <Gate>
-    <section className="grid gap-6">
-      <FinanceRecapPanel recap={recap} recapDays={recapDays} onChangeDays={setRecapDays} />
+    <section className="grid min-w-0 gap-6">
+      {error && <p role="alert" className="font-bold text-destructive">{error}</p>}
+      {loading ? <p role="status">Memuat rekap keuangan…</p> : <FinanceRecapPanel recap={recap} recapDays={recapDays} onChangeDays={setRecapDays} />}
     </section>
   </Gate>;
 }
@@ -59,9 +75,9 @@ function FinanceRecapPanel({ recap, recapDays, onChangeDays }: { recap: FinanceR
         : "Hmm, kamu lebih sering mengambil daripada menabung pada periode ini. Coba pikirkan lagi: kebutuhan atau keinginan?";
 
   return (
-    <section className="dashboard-panel bg-sky-soft p-5 sm:p-6" aria-label="Dasboard Rekap Keuangan">
+    <section className="dashboard-panel min-w-0 bg-sky-soft p-5 sm:p-6" aria-label="Dasboard Rekap Keuangan">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="text-sm font-extrabold text-primary">📊 DASBOARD REKAP KEUANGAN</p>
           <h1 className="mt-1 font-display text-2xl">Pola Uangmu, Terlihat Jelas!</h1>
           <p className="text-sm font-bold text-foreground/70">Lihat pemasukan dan pengeluaranmu, lalu evaluasi kebiasaan keuanganmu sendiri.</p>
@@ -73,14 +89,15 @@ function FinanceRecapPanel({ recap, recapDays, onChangeDays }: { recap: FinanceR
         </div>
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border-2 border-panel-border bg-sunny-soft p-4"><p className="text-xs font-extrabold text-accent-foreground">🐷 SALDO TABUNGAN</p><p className="mt-1 font-display text-2xl font-black">{rupiah(recap.savingsBalance)}</p><p className="text-xs font-bold text-foreground/60">Akumulasi seluruh setoran dikurangi pengambilan</p></div>
         <div className="rounded-xl border-2 border-panel-border bg-mint-soft p-4"><p className="text-xs font-extrabold text-secondary-foreground">🟢 PEMASUKAN (MENABUNG)</p><p className="mt-1 font-display text-2xl font-black">{rupiah(recap.totalIncome)}</p><p className="text-xs font-bold text-foreground/60">{recap.depositCount} kali menabung</p></div>
         <div className="rounded-xl border-2 border-panel-border bg-peach-soft p-4"><p className="text-xs font-extrabold text-foreground">🔵 PENGELUARAN (MENGAMBIL)</p><p className="mt-1 font-display text-2xl font-black">{rupiah(recap.totalExpense)}</p><p className="text-xs font-bold text-foreground/60">{recap.withdrawalCount} kali mengambil</p></div>
         <div className="rounded-xl border-2 border-panel-border bg-card p-4"><p className="text-xs font-extrabold text-foreground">⚖️ SELISIH</p><p className="mt-1 font-display text-2xl font-black">{balance >= 0 ? "+" : "−"}{rupiah(Math.abs(balance))}</p><p className="text-xs font-bold text-foreground/60">{balance >= 0 ? "Tabunganmu bertambah" : "Tabunganmu berkurang"}</p></div>
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="rounded-xl border-2 border-panel-border bg-card p-4">
+        <div className="min-w-0 rounded-xl border-2 border-panel-border bg-card p-4">
           <p className="font-display font-extrabold">📈 Grafik Harian</p>
           <div className="mt-2 flex gap-4 text-xs font-bold text-foreground/70"><span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm bg-mint" /> Menabung</span><span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-sm bg-peach" /> Mengambil</span></div>
           {total === 0 ? <p className="mt-6 text-center text-sm font-bold text-foreground/60">Grafik akan muncul setelah kamu mengisi atau mengambil celengan.</p> : (
