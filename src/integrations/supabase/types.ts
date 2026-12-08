@@ -22,6 +22,7 @@ export type Database = {
           recorded_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           id?: string
@@ -52,6 +53,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           argumentation_score: number
           created_at?: string
@@ -109,6 +111,7 @@ export type Database = {
           student_token_hash: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_name?: string
           created_at?: string
@@ -162,6 +165,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -199,7 +203,7 @@ export type Database = {
       live_submissions: {
         Row: {
           ai_feedback: Json | null
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
           kind: string
@@ -209,9 +213,10 @@ export type Database = {
           submitted_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_feedback?: Json | null
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           kind: string
@@ -223,7 +228,7 @@ export type Database = {
         }
         Update: {
           ai_feedback?: Json | null
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           kind?: string
@@ -264,6 +269,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           allowance_amount?: number
           allowance_period?: string
@@ -294,7 +300,7 @@ export type Database = {
       }
       quiz_attempts: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           attempt_number: number
           completed_at: string
           created_at: string
@@ -310,8 +316,9 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           attempt_number: number
           completed_at?: string
           created_at?: string
@@ -328,7 +335,7 @@ export type Database = {
           user_id: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           attempt_number?: number
           completed_at?: string
           created_at?: string
@@ -352,15 +359,16 @@ export type Database = {
           activity_type: string
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_label: string
           activity_type: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -368,7 +376,7 @@ export type Database = {
           activity_type?: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -380,6 +388,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -406,6 +415,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
