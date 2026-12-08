@@ -32,3 +32,4 @@
 - [x] Tambahkan dan uji Misi #08 tentang meminjam uang serta Misi #09 tentang berbagi untuk teman yang terkena musibah
 - [x] Pindahkan Dasbor Rekap Keuangan ke menu tersendiri; Lab Saya hanya berisi celengan dan atur impian
 - [x] Pastikan transaksi langsung tampil di rekap dan saldo mengakumulasi tabungan sebelumnya, termasuk antarperangkat
+- [x] Periksa input uang saku dan seluruh fitur siswa; perkuat validasi nominal serta penanganan gagal simpan impian

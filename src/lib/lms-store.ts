@@ -132,7 +132,8 @@ export function setLms(patch: Partial<LmsState> | ((s: LmsState) => Partial<LmsS
   const next = typeof patch === "function" ? patch(state) : patch;
   state = { ...state, ...next };
   if (typeof window !== "undefined") {
-    window.localStorage.setItem(KEY, JSON.stringify(state));
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch { /* Keep the current session usable when device storage is unavailable. */ }
   }
   emit();
 }
@@ -146,7 +147,10 @@ export function tambahXp(jumlah: number, badge?: string) {
 
 export function keluar() {
   state = initial;
-  if (typeof window !== "undefined") window.localStorage.removeItem(KEY);
+  if (typeof window !== "undefined") {
+    try { window.localStorage.removeItem(KEY); }
+    catch { /* In-memory logout must still complete when storage is blocked. */ }
+  }
   emit();
 }
 

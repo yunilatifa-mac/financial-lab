@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { levelDari, rupiah, setLms, useLms } from "@/lib/lms-store";
 import { getSavingsBalance, getSavingsHistory, recordStudentActivity, syncStudentFinance, type SavingsHistory } from "@/lib/account-client";
 import { watchFinanceUpdates } from "@/lib/finance-refresh";
+import { parseRupiahInput } from "@/lib/money-input";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ meta: [
@@ -43,10 +44,10 @@ function Dashboard() {
   }, []);
 
   async function saveBalance() {
-    const amount = Math.max(0, Number(jumlah) || 0);
-    if (!amount || saving) return;
+    if (saving) return;
     setSaving(true);
     try {
+    const amount = parseRupiahInput(jumlah, 10_000_000, 1);
     const financeInput = {
       balance: lms.saldo,
       period: lms.periode,

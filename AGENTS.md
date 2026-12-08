@@ -15,3 +15,4 @@
 - Saat Lovable AI tidak dapat menghasilkan keluaran, tampilkan panduan belajar deterministik dan beri tahu siswa bahwa layanan AI sedang dijeda agar aktivitas tidak buntu.
 - Derive mission totals from the shared MISI catalog so new missions appear consistently in navigation, completion counts, and portfolios.
 - Persist savings adjustments through the authenticated atomic transaction RPC, never overwrite balances from local state; refresh finance views on saved transactions, focus, and foreground polling, and group recap days in Asia/Jakarta.
+- Validate saved rupiah inputs with the shared money-input helper before mutations so invalid amounts are rejected rather than silently rounded.
